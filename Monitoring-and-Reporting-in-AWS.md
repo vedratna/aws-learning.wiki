@@ -82,7 +82,7 @@ aws ec2 describe-instances-status --instance-ids [Instance ID]
 1. *Impaired* means volume has either Stalled or is Not Available.
 1. *Insufficient Data* means insufficient data to determine the status.
 
-<br>**Amazon ElasticCache(Memcached and Redis) statuses:**<br>
+<br>**What to monitor for Amazon ElasticCache(Memcached and Redis):**<br>
 1. CPUUtilization
 1. SwapUsage
 1. Evictions
