@@ -17,7 +17,8 @@ Two types of Amazon Monitoring Metrics
 * All metrics for Amazon EBS volumes, Elastic Load Balancing load balancers and Amazon RDS DB instances are available at no additional charges.
 * Metrics exist only in the AWS Region in which they are created
 * In addition to monitoring AWS resources, Amazon CloudWatch can be used to monitor data produced from applications, scripts and services. A custom metric is any metric provided to Amazon CloudWatch via an agent or API.<br>
-**Way to create custom metrics** <br>
+
+<br>**Way to create custom metrics** <br>
 1. The `PutMetricData` API
 1. AWS-provided sample monitoring scripts for Windows and Linux
 1. The Amazon CloudWatch collectd plugin
@@ -31,7 +32,8 @@ Two types of Amazon Monitoring Metrics
 * The `AWS/` namespace is reserved and cannot be used by customers.
 * Some examples of AWS product namespaces are `AWS/AutoScaling`, `AWS/EC2`, `AWS/EBS`, `AWS/ELB` and `AWS/ApplicationELB`.
 * A `dimension` is a name/value pair that uniquely identifies a metric and further clarifies the metric data stored. *A metric can have upto 10 dimensions.* <br>
-**Amazon EC2 status check** <br>
+
+<br>**Amazon EC2 status check** <br>
 1. System status check: System status checks monitor the AWS systems required to use your instance in order to ensure that they are working properly. This checks detect problems on the hardware that an instance is using.<br>
 **Problems that can cause system status checks to fail:**<br>
 * Loss of network connectivity
@@ -60,6 +62,7 @@ aws ec2 describe-instances-status --filters Name=instance-status .status, Values
 aws ec2 describe-instances-status --instance-ids [Instance ID]
 ```
 * Amazon CloudWatch has no specific resources that can be controlled. As a result, there are no Amazon Resource Names(ARNs) to us in IAM policy. Hence it is not possible to us IAM role with the Amazon CloudWatch command-line tools.
+
 * For following services free metrics are available with detailed monitoring (one min frequency) without any additional charges
 1. Auto Scaling Groups
 1. Elastic Load Balancing
@@ -78,6 +81,7 @@ aws ec2 describe-instances-status --instance-ids [Instance ID]
 1. *Warning* means volume is Degraded or Severely Degraded
 1. *Impaired* means volume has either Stalled or is Not Available.
 1. *Insufficient Data* means insufficient data to determine the status.
+
 <br>**Amazon ElasticCache(Memcached and Redis) statuses:**<br>
 1. CPUUtilization
 1. SwapUsage
