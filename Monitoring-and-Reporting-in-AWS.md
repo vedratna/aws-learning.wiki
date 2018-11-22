@@ -73,3 +73,13 @@ aws ec2 describe-instances-status --instance-ids [Instance ID]
 1. Amazon OpsWorks
 1. Amazon CloudWatch Logs
 
+<br>**Amazon EBS Volume statuses:**<br>
+1. *OK* means everything is fine
+1. *Warning* means volume is Degraded or Severely Degraded
+1. *Impaired* means volume has either Stalled or is Not Available.
+1. *Insufficient Data* means insufficient data to determine the status.
+<br>**Amazon ElasticCache(Memcached and Redis) statuses:**<br>
+1. CPUUtilization
+1. SwapUsage
+1. Evictions
+1. ConcurrentConnections
