@@ -87,3 +87,32 @@ aws ec2 describe-instances-status --instance-ids [Instance ID]
 1. SwapUsage
 1. Evictions
 1. ConcurrentConnections
+
+<br>**Some Common Metrics Used for Monitoring**<br>
+1. VolumeQueueLength
+1. DatabaseConnections
+1. DiskQueueDepth
+1. FreeStorageSpace
+1. ReplicaLag
+1. ReadIOPS
+1. WriteIOPS
+1. ReadLatency
+1. WriteLatency
+1. SurgeQueueLength
+1. SpilloverCount
+
+## AWS CloudTrail
+AWS cloudTrail is a service that enables governance, compliance, operational auditing and risk auditing of an AWS account. With AWS CloudTrail, it is possible to log, continuously monitor and retain events related to API calls across an AWS infrastructure.<br>
+<br>**There are two types of trails**<br>
+1. Trails that apply to All Regions
+1. Trails that apply to One Regions
+
+* AWS CloudTrail supports five trails per region
+* By default log files are encrypted using Amazon S3 Server-Side Encryption(SSE).
+* Log files are written in json format
+* Log file name is in format `bucket/prefix/AWSLogs/AccountID/CloudTrail/region/YYYY/MM/DD/file_name.json.gz`
+
+## AWS Config
+AWS Config is a fully managed service that provides AWS resource inventory, configuration history and configuration change notifications to enable security and governance. AWS Config can discover existing AWS resource, export a complete inventory of AWS resources with all configuration details and determine how a resource was configured at any point in time.
+* Customer can create upto 50 AWS Config rules in an AWS account by default. This is a soft limit and it can be increased by contacting AWS support.
+* Rules can be set up as change-triggered rule or as a periodic rule
