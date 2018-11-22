@@ -116,3 +116,17 @@ AWS cloudTrail is a service that enables governance, compliance, operational aud
 AWS Config is a fully managed service that provides AWS resource inventory, configuration history and configuration change notifications to enable security and governance. AWS Config can discover existing AWS resource, export a complete inventory of AWS resources with all configuration details and determine how a resource was configured at any point in time.
 * Customer can create upto 50 AWS Config rules in an AWS account by default. This is a soft limit and it can be increased by contacting AWS support.
 * Rules can be set up as change-triggered rule or as a periodic rule
+
+## Resources to Review
+* https://status.aws.amazon.com/
+* https://aws.amazon.com/cloudwatch/
+* https://docs.aws.amazon.com/AmazonCloudWatch/latest/events/WhatIsCloudWatchEvents.html
+* https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+* https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-reports.html
+* https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ce-what-is.html
+* https://docs.aws.amazon.com/awssupport/latest/user/trustedadvisor.html
+* https://aws.amazon.com/config/
+* https://aws.amazon.com/blogs/aws/new-cloudwatch-plugin-for-collectd/
+* http://d0.awsstatic.com/whitepapers/architecture/AWS_Well-Architected_Framework.pdf
+* https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ts-elb-http-errors.html
+* https://d0.awsstatic.com/whitepapers/aws-security-at-scale-logging-in-aws.pdf
