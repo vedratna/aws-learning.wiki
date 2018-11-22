@@ -1,9 +1,9 @@
-There are three main monitoring and reporting services in AWS.
-**AWS Cloudwatch**
-**AWS CloudTrail**
+There are three main monitoring and reporting services in AWS. <br>
+**AWS Cloudwatch** <br>
+**AWS CloudTrail** <br>
 **AWS Config**
 
-##Amazon CloudWatch##
+## Amazon CloudWatch
 It is basically used for performance monitoring. Amazon CloudWatch is a service that monitors the health and status of AWS resources in real time. It provides system wide visibility into resource utilization, application performance and operational health by tracking, measuring, reporting, alerting and reacting to events that occur in an environment.
 It is accessible through following methods:
 1. Amazon CloudWatch console : https://console.aws.amazon.com/cloudwatch/
@@ -16,8 +16,8 @@ Two types of Amazon Monitoring Metrics
 * Basic monitoring metrics for Amazon EC2 instances are available at no additional charges
 * All metrics for Amazon EBS volumes, Elastic Load Balancing load balancers and Amazon RDS DB instances are available at no additional charges.
 * Metrics exist only in the AWS Region in which they are created
-* In addition to monitoring AWS resources, Amazon CloudWatch can be used to monitor data produced from applications, scripts and services. A custom metric is any metric provided to Amazon CloudWatch via an agent or API.
-**Way to create custom metrics**
+* In addition to monitoring AWS resources, Amazon CloudWatch can be used to monitor data produced from applications, scripts and services. A custom metric is any metric provided to Amazon CloudWatch via an agent or API.<br>
+**Way to create custom metrics** <br>
 1. The `PutMetricData` API
 1. AWS-provided sample monitoring scripts for Windows and Linux
 1. The Amazon CloudWatch collectd plugin
@@ -30,11 +30,46 @@ Two types of Amazon Monitoring Metrics
 * A `namespace` is a container for a collection of Amazon CloudWatch metrics. Each namespace is isolated from other namespace. 
 * The `AWS/` namespace is reserved and cannot be used by customers.
 * Some examples of AWS product namespaces are `AWS/AutoScaling`, `AWS/EC2`, `AWS/EBS`, `AWS/ELB` and `AWS/ApplicationELB`.
-* A `dimension` is a name/value pair that uniquely identifies a metric and further clarifies the metric data stored. *A metric can have upto 10 dimensions.*
-** Amazon EC2 status check **
+* A `dimension` is a name/value pair that uniquely identifies a metric and further clarifies the metric data stored. *A metric can have upto 10 dimensions.* <br>
+**Amazon EC2 status check** <br>
 1. System status check: System status checks monitor the AWS systems required to use your instance in order to ensure that they are working properly. This checks detect problems on the hardware that an instance is using.<br>
-Problems that can cause system status checks to fail:<br>
+**Problems that can cause system status checks to fail:**<br>
 * Loss of network connectivity
 * Loss of system power
 * Software issues on the physical host
 * Hardware issues on the physical host that impact network reachability
+2. Instance status check: Instance status checks monitor the software and network configuration of individual instances.<br>
+**Problems that can cause instance status checks to fail:**<br>
+* Failed system status checks
+* Incorrect networking or startup configuration
+* Exhausted memory
+* Corrupted file system
+* Incompatible kernel
+
+* To view the status check for running Amazon EC2 instances, use the `describe-instances-status` AWS CLI command
+* To view the status of all instances:
+```
+aws ec2 describe-instance-status
+```
+* To get the status of all instances with an instance status of `impaired`
+```
+aws ec2 describe-instances-status --filters Name=instance-status .status, Values=impaired
+```
+* To get the status of a single instance
+```
+aws ec2 describe-instances-status --instance-ids [Instance ID]
+```
+* Amazon CloudWatch has no specific resources that can be controlled. As a result, there are no Amazon Resource Names(ARNs) to us in IAM policy. Hence it is not possible to us IAM role with the Amazon CloudWatch command-line tools.
+* For following services free metrics are available with detailed monitoring (one min frequency) without any additional charges
+1. Auto Scaling Groups
+1. Elastic Load Balancing
+1. Amazon Route 53 health checks
+1. Amazon EBS IOPS volumes
+1. Amazon EBS General purpose volumes
+1. Amazon CloudFront
+1. Amazon ElasticCache nodes
+1. Amazon RDS DB instances
+1. Amazon Redshift
+1. Amazon OpsWorks
+1. Amazon CloudWatch Logs
+
