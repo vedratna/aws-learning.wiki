@@ -130,3 +130,4 @@ AWS Config is a fully managed service that provides AWS resource inventory, conf
 * http://d0.awsstatic.com/whitepapers/architecture/AWS_Well-Architected_Framework.pdf
 * https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ts-elb-http-errors.html
 * https://d0.awsstatic.com/whitepapers/aws-security-at-scale-logging-in-aws.pdf
+* https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Events.html
