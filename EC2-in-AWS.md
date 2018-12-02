@@ -1,1 +1,6 @@
 * Placement Group
+* By default limits for no. of EC2 instances per region is 20.
+* EBS SSD Volumes:
+1. gp2: General Purpose SSD (support at max 10000 IOPS and min 100 IOPS)
+2. io1: Provisioned IOPS (support at max 32000 IOPS)
+* for gp2 every 1GB of EBS volume, 3 IOPS are provisioned. So if you want to increase IOPS performance in gp2, increase your volume. Volume increase upto 3333 Gb for gp2 can increase IOPS performance as it reaches to the limit of 10000 IOPS and after that increase in volume won't increase the IOPS performance. To increase it further migrate to io1. for io1 50 IOPS are provisioned per 1GB upto 32000 IOPS.
