@@ -1,5 +1,6 @@
 * Placement Group
 * By default limits for no. of EC2 instances per region is 20.
+* Bastion Host is used to SSH/RDP ec2 instances created in private subnet. Bastion Host itself is created in public subnet.
 * EBS SSD Volumes:
 1. gp2: General Purpose SSD (support at max 10000 IOPS and min 100 IOPS)
 2. io1: Provisioned IOPS (support at max 32000 IOPS)
