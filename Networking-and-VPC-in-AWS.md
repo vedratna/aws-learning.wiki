@@ -15,3 +15,4 @@
 1. DHCP traffic.
 1. Traffic to and from 169.254.169.254 for instance metadata.
 1. Traffic to reserved ip addresses for default VPC router.
+* VPC endpoints for s3 is used to access s3 internally from private subnet within the same region. Ec2 instance created in private subnet with custom route to VPC endpoints and appropriate role attached, is capable of accessing s3 within the same region, but s3 command needs --region to be specified explicitly. For example `aws s3 ls` times out but `aws s3 ls --region ap-south-1` works.
