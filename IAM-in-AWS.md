@@ -1,0 +1,61 @@
+# Identity and Resource Policy
+* Default policy - Implicit Deny
+* Explicit Allow overrides Implicit Deny
+* Explicit Deny overrides Explicit Allow
+* User policy doesn't have Principal element, principal has been assumed to user/group whom policy is being applied
+* Resource policy does have Principal
+* User Policy Example : 
+```
+{
+   "Version":"2012-10-17",
+   "Statement":[
+      {
+         "Effect":"Allow",
+         "Action":[
+            "s3:ListAllMyBuckets"
+         ],
+         "Resource":"arn:aws:s3:::*"
+      },
+      {
+         "Effect":"Allow",
+         "Action":[
+            "s3:ListBucket",
+            "s3:GetBucketLocation"
+         ],
+         "Resource":"arn:aws:s3:::la-homefolders-bucket"
+      },
+      {
+         "Effect":"Allow",
+         "Action":[
+            "s3:PutObject",
+            "s3:PutObjectAcl",
+            "s3:GetObject",
+            "s3:GetObjectAcl",
+            "s3:DeleteObject"
+         ],
+         "Resource":"arn:aws:s3:::la-homefolders-bucket/*"
+      }
+   ]
+}
+```
+more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_accounts/IAM/Identity-and-resource-policies)
+* Resource Policy Example
+```
+{
+  "Version":"1213",
+  "Statement":[
+    {
+      Sid:"a"
+      "Effect":"allow"
+      "Principal":"*"
+      "Action":[
+        "s3:GetObject",
+        "s3:PutObject"
+      ]
+      "Resource":[
+        "arn:aws:s3:::la-home-folders-bucket"
+      ]
+    }
+  ]
+}
+```
