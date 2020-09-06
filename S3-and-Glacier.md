@@ -15,5 +15,6 @@
 * There can be 1000 Vaults per region in Account
 * Archives in Vault are immutable
 * A Vault can have unlimited no. of Archives
+* An Archive can size upto 4TB
 * Retrieval from Glacier can be through Expedite, Standard or Bulk.
 * You can Retrieve specific data from Archive  
