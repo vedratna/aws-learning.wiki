@@ -13,3 +13,11 @@
 * **Memory Optimised**: **R6g**(powered by Arm-based AWS Graviton2 processors), **R5**, R5a(AMD), R5n(improved network throughput), **X1**, X1e, **HighMemory**(Large InMemory Database), **z1d**
 * **Accelerated Optimised**: **P3** (General purpose GPU), **G4** (Graphic Intensive workload, Machine learning inferences), **Inf1** (Build from ground up for machine learning inferences), **F1**(customizable hardware acceleration with field programmable gate arrays (FPGAs).)
 * **Storage Optimised**: **I3** (very hight random I/O performance), **H1**(High Disk Throughput), **D2**(High Disk Throughput)
+* For an additional, low, hourly fee, customers can launch selected Amazon EC2 instances types as EBS-optimized instances. For M6g, M5, M4, C6g, C5, C4, R6g, P3, P2, G3, and D2 instances, this feature is enabled by default at no additional cost. EBS-optimized instances enable EC2 instances to fully use the IOPS provisioned on an EBS volume. EBS optimised instances will have dedicated network interface for EBS IO operation that won't be shared with other network operations.
+### EBS
+* EBS are durable but stored in single AZ only. Can take snapshots and store it into different AZ or region.
+* EBS Volume type and size can be changed dynamically, that way it is elastic.
+* **General Purpose SSD(gp2)**: Max IOPS: 16000, Max Throughput 250 MiB/S, 1GB-16TB Volume size
+* **Provisioned IO SSD(io1 & io2)**: Max IOPS: 64000, Max Throughput 1000 Mib/S, 4GB-16TB Volume size
+* **Throughput HDD(sc1)**: Max IOPS: 500, Max Throughput 500 MiB/S, Low storage cost, 500GB-16TB Volume size
+* **Cold HDD(st1)**: Max IOPS: 250, Max Throughput 250 Mib/S, Lowest storage cost, 500GB-16TB Volume size
