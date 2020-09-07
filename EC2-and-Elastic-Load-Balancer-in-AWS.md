@@ -1,3 +1,4 @@
+* AMI - It is used to store metadata about os and architecture of the machine as well as reference to the snapshots of associated EBS volumes. AMIs are regional based, however you can copy AMIs from one region to another. While copying it from one region to another it also copies all the snapshots of associated EBS volumes and storage charges would be applicable accordingly.
 * Placement Group
 * By default limits for no. of EC2 instances per region is 20.
 * Bastion Host is used to SSH/RDP ec2 instances created in private subnet. Bastion Host itself is created in public subnet.
