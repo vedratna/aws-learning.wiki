@@ -28,3 +28,5 @@
 * Hence Network Address = 192.168.48.0
 * Maximum number with unreserved bits on third octet = 1111 = 15
 * 48 + 15 = 63. Hence Broadcasting IP would be 192.168.63.255.
+
+**Refer [this video](https://www.youtube.com/watch?v=POPoAjWFkGg) for calculation explanation**
