@@ -1,3 +1,9 @@
+Use to migrate on-premise infrastructure to AWS. Data Migration Involved multiple steps.
+* Application Discovery Service is used to gather the information/data about the infrastructure need to be migrated.
+* Amazon Athena and Quicksight can be used to analysed gathered information.
+* Amazon SMS (Server Migration Service) and Amazon DMS (Data Migration Service) are used to migrate the data.
+* Migration can be tracked through Migration Hub.
+# Application Discovery Service
 Two type of Application Discovery Service
 1. Agent less discovery connector
 > * It can be deployed (OVM file) to on premise VMware Vcenter and doesn't need to install any agent on actual vm
@@ -13,3 +19,4 @@ needs to be installed inside VM that is second type.
 > * VMWare can utilise both type by deploying Agent less connector in Vcenter and Discovery Agent on VM
 
 * The information gathered/discovered can be pushed to s3 bucket and then amazon Athena and Quicksight(visualisation tool for the result of Athena Query) can be used to analyse those information.**For this Amazon Athena for Data Exploration has to be enabled from Migration Hub Console**
+* All In transit data in all above process is done in secure manner through SSL/TLS
