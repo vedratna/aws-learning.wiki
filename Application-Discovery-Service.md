@@ -1,0 +1,15 @@
+Two type of Application Discovery Service
+1. Agent less discovery connector
+> * It can be deployed (OVM file) to on premise VMware Vcenter and doesn't need to install any agent on actual vm
+> * It can gather static and utility information related to VM and host associated with Vcenter. 
+> * It can gather information at host or VM level only like Mac Address, Host Name, IP Address CPU,Disk and Memory Peak and Average utilization. 
+> * It can be used for VM only, not for physical host.
+> * It can not watch inside VM and hence can't get data regarding running processes, no. of connections and all. For that discovery agent 
+needs to be installed inside VM that is second type.
+1. Agent based discovery
+> * Application Discovery Agent can be deployed on VM or Physical server
+> * Application Installer is available for windows and linux OS
+> * It gathers static and utility information inside VM or Physical server like what processes are running, no. of inbound/outbound connections and other stuff.
+> * VMWare can utilise both type by deploying Agent less connector in Vcenter and Discovery Agent on VM
+
+* The information gathered/discovered can be pushed to s3 bucket and then amazon Athena and Quicksight(visualisation tool for the result of Athena Query) can be used to analyse those information.**For this Amazon Athena for Data Exploration has to be enabled from Migration Hub Console**
