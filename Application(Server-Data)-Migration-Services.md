@@ -43,6 +43,6 @@ needs to be installed inside VM that is second type.
 * DMS migrate data not the schema. Schema Conversion Tool (SCT) is used for that.
 * Source can be Aurora, Mysql, Postgres, Sql Server, Oracle, S3, SAP, Mariadb, MongoDB, DB2
 * Target can be Aurora, Mysql, Postgres, Sql Server, Oracle, S3, SAP, Mariadb, Dynamodb, Redshift, Elastic Search, Kinesis Data Stream, DocumentDB
-
+* From incompatible Source to compatible target migration, Schema Conversion Tool (SCT) can be used for data migration. (Example Casandra to Dynamodb) 
 
 
