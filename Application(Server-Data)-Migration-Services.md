@@ -36,4 +36,10 @@ needs to be installed inside VM that is second type.
 * Migration should be done at max in 90 days. (soft limit)
 * SMS can be divided in multiple groups (db, file, app, web)
 * It can integrate with cloudwatch, cloudtrail and lambda
+# AWS Data Migration Service (DMS)
+* It is nothing but one replica instance (ec2) that downloads data from source endpoint and fill it in Target endpoint.
+* Replica instance comes up with an option of 50 GB / 100 GB storage (soft limit).
+* Replica instance is capable of running multiple task that is multiple tables from the db can be migrated at the same time in parallel.
+* DMS migrate data not the schema. Schema Conversion Tool (SCT) is used for that.
+
 
