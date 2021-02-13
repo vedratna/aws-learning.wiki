@@ -27,4 +27,13 @@ needs to be installed inside VM that is second type.
 > 1. Migration Hub Import -> works for VM as well as Physical Host
 > 2. Application Agentless Discovery -> As mentioned above
 > 3. Application Agentbase Discovery -> As mentioned above
+# Amazon Server Migration Service (SMS)
+* SMS is used only for VM and not for physical host.
+* It is incremental and periodically migrate on-premise VM changes and creates AMI in AWS.
+* It can be integrated with SNS. 
+* All in-transit data is encrypted using SSL/TLS
+* It can be used for windows and linux VM
+* Migration should be done at max in 90 days. (soft limit)
+* SMS can be divided in multiple groups (db, file, app, web)
+* It can integrate with cloudwatch, cloudtrail and lambda
 
