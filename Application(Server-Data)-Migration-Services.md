@@ -41,5 +41,8 @@ needs to be installed inside VM that is second type.
 * Replica instance comes up with an option of 50 GB / 100 GB storage (soft limit).
 * Replica instance is capable of running multiple task that is multiple tables from the db can be migrated at the same time in parallel.
 * DMS migrate data not the schema. Schema Conversion Tool (SCT) is used for that.
+* Source can be Aurora, Mysql, Postgres, Sql Server, Oracle, S3, SAP, Mariadb, MongoDB, DB2
+* Target can be Aurora, Mysql, Postgres, Sql Server, Oracle, S3, SAP, Mariadb, Dynamodb, Redshift, Elastic Search, Kinesis Data Stream, DocumentDB
+
 
 
