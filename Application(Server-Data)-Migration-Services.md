@@ -20,3 +20,11 @@ needs to be installed inside VM that is second type.
 
 * The information gathered/discovered can be pushed to s3 bucket and then amazon Athena and Quicksight(visualisation tool for the result of Athena Query) can be used to analyse those information.**For this Amazon Athena for Data Exploration has to be enabled from Migration Hub Console**
 * All In transit data in all above process is done in secure manner through SSL/TLS
+# Migration HUB
+* It is used to application discovery, migration and tracking. Actual Migration is done by migration tool, Migration HUB integrates with migration tool to track the progress. It is used to track and view migration progress from one central location.
+* Migration HUB can track the migration across regions.
+* It has 3 types of discovery
+> 1. Migration Hub Import -> works for VM as well as Physical Host
+> 2. Application Agentless Discovery -> As mentioned above
+> 3. Application Agentbase Discovery -> As mentioned above
+
