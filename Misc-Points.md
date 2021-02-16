@@ -14,3 +14,4 @@
 * Cross-Zone ELB is nothing but ELB that load balanced traffic among the fleet of EC2 instances deployed across multiple AZ.
 * For legacy and custom (non standard) Http Web server, it is advisable to USE ELB at TCP level than HTTP level
 * Dynamic port mapping with an Application Load Balancer makes it easier to run multiple tasks on the same Amazon ECS service on an Amazon ECS cluster.With the Classic Load Balancer, you must statically map port numbers on a container instance. The Classic Load Balancer does not allow you to run multiple copies of a task on the same instance because the ports conflict. An Application Load Balancer uses dynamic port mapping so that you can run multiple tasks from a single service on the same container instance.
+* ENI is bound to AZ. ENI defined in one AZ can not be associated with the resource in another AZ.
