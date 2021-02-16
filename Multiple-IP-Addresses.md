@@ -18,3 +18,4 @@
 > * Each private IPv4 address can be associated with a single Elastic IP address, and vice versa.
 > * When a secondary private IPv4 address is reassigned to another interface, the secondary private IPv4 address retains its association with an Elastic IP address.
 > * When a secondary private IPv4 address is unassigned from an interface, an associated Elastic IP address is automatically disassociated from the secondary private IPv4 address.
+* To ENIs from different subnets can be associated with singe EC2 instance in same AZ. For example a web server can have eth0 from private subnet and eth1 from public subnet
