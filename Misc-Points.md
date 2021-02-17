@@ -17,3 +17,4 @@
 * ENI is bound to AZ. ENI defined in one AZ can not be associated with the resource in another AZ.
 * VM import/export: AMI created from exported on-premise VM to AWS, can be imported back from AWS to on-premise, but any AMI created directly from AWS resources can not be imported on-premise
 * Replication between primary instance and read replica in RDS is always asynchronous.
+* Creating EBS Volume from Storage Gateway S3 snapshot and attach it to EC2 is faster than creating another Storage Gateway using it and attache it to EC2
