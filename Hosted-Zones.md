@@ -1,3 +1,4 @@
+* Hosted zone is a container that contains group of records (A, AAAA, CNAME, MX .. and so on)
 * A public hosted zone is a container that holds information about how you want to route traffic on the internet for a specific domain, such as example.com, and its subdomains (acme.example.com, zenith.example.com). You get a public hosted zone in one of two ways:
 > * When you register a domain with Route 53, we create a hosted zone for you automatically.
 
