@@ -1,0 +1,3 @@
+* Link Aggregation Group (LAG): hard limit 4. has to be of same bandwidth
+* Direct Connect Gateway: It's global, used to connect customer location to many vpcs spread acrosss regions using single Private VIF
+* Transit Gateway: It's regional. Used for transitive vpc peering in the same region. all vpcs within same region can connect to transit gateway to talk to each other, they can also connect to customer location if customer vpn link is connected to transit gateway. Vpc, vpn and direct connect gateway can connect to transit gateway. Direct connect can't.
