@@ -61,6 +61,7 @@ aws ec2 describe-instances-status --filters Name=instance-status .status, Values
 ```
 aws ec2 describe-instances-status --instance-ids [Instance ID]
 ```
+* Amazon CloudWatch Alarm can trigger EC2 action (recover, reboot, stop, start or terminate), trigger Autoscaling EC2 action or SNS notification only. It can not trigger any lambda event or anything else directly. 
 * Amazon CloudWatch has no specific resources that can be controlled. As a result, there are no Amazon Resource Names(ARNs) to us in IAM policy. Hence it is not possible to us IAM role with the Amazon CloudWatch command-line tools.
 
 * For following services free metrics are available with detailed monitoring (one min frequency) without any additional charges
