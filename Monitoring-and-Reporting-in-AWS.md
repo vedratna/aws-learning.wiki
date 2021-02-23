@@ -63,7 +63,6 @@ aws ec2 describe-instances-status --instance-ids [Instance ID]
 ```
 * Amazon CloudWatch Alarm can trigger EC2 action (recover, reboot, stop, start or terminate), trigger Autoscaling EC2 action or SNS notification only. It can not trigger any lambda event or anything else directly. 
 * Amazon CloudWatch has no specific resources that can be controlled. As a result, there are no Amazon Resource Names(ARNs) to us in IAM policy. Hence it is not possible to us IAM role with the Amazon CloudWatch command-line tools.
-
 * For following services free metrics are available with detailed monitoring (one min frequency) without any additional charges
 1. Auto Scaling Groups
 1. Elastic Load Balancing
@@ -101,7 +100,13 @@ aws ec2 describe-instances-status --instance-ids [Instance ID]
 1. WriteLatency
 1. SurgeQueueLength
 1. SpilloverCount
-
+* You can use metric filters to search for and match terms, phrases, or values in your log events. When a metric filter finds one of the terms, phrases, or values in your log events, you can increment the value of a CloudWatch metric. For example, you can create a metric filter to search for and count the occurrence of the word ERROR in your log events. Metric filters can also extract numerical values from space-delimited log events, such as the latency of web requests. In these examples, you can increment your metric value by the actual numerical value extracted from the log. Custom metric generated through CloudWatch logs can be used for setting CloudWatch Alarm.
+* You can use subscriptions to get access to a real-time feed of log events from CloudWatch Logs and have it delivered to other services such as an Amazon Kinesis stream, an Amazon Kinesis Data Firehose stream, or AWS Lambda for custom processing, analysis, or loading to other systems. When log events are sent to the receiving service, they are Base64 encoded and compressed with the gzip format.
+To begin subscribing to log events, create the receiving resource, such as a Kinesis stream, where the events will be delivered. A subscription filter defines the filter pattern to use for filtering which log events get delivered to your AWS resource, as well as information about where to send matching log events to.
+Each log group can have up to two subscription filters associated with it.
+* Amazon CloudWatch Events delivers a near real-time stream of system events that describe changes in Amazon Web Services (AWS) resources. Using simple rules that you can quickly set up, you can match events and route them to one or more target functions or streams. CloudWatch Events becomes aware of operational changes as they occur. CloudWatch Events responds to these operational changes and takes corrective action as necessary, by sending messages to respond to the environment, activating functions, making changes, and capturing state information.
+You can also use CloudWatch Events to schedule automated actions that self-trigger at certain times using cron or rate expressions
+* Amazon EventBridge is the preferred way to manage your events. CloudWatch Events and EventBridge are the same underlying service and API, but EventBridge provides more features. Changes you make in either CloudWatch or EventBridge will appear in each console.
 ## AWS CloudTrail
 AWS cloudTrail is a service that enables governance, compliance, operational auditing and risk auditing of an AWS account. With AWS CloudTrail, it is possible to log, continuously monitor and retain events related to API calls across an AWS infrastructure.<br>
 <br>**There are two types of trails**<br>
