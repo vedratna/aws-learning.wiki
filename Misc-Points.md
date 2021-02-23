@@ -18,3 +18,5 @@
 * VM import/export: AMI created from exported on-premise VM to AWS, can be imported back from AWS to on-premise, but any AMI created directly from AWS resources can not be imported on-premise
 * Replication between primary instance and read replica in RDS is always asynchronous.
 * Creating EBS Volume from Storage Gateway S3 snapshot and attach it to EC2 is faster than creating another Storage Gateway using it and attache it to EC2
+* Elastic Load Balancing provides access logs that capture detailed information about requests sent to your load balancer. Each log contains information such as the time the request was received, the client's IP address, latencies, request paths, and server responses. You can use these access logs to analyze traffic patterns and troubleshoot issues.
+Access logging is an optional feature of Elastic Load Balancing that is disabled by default. After you enable access logging for your load balancer, Elastic Load Balancing captures the logs and stores them in the Amazon S3 bucket that you specify as compressed files. You can disable access logging at any time.
