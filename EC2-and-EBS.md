@@ -21,3 +21,7 @@
 * **Provisioned IO SSD(io1 & io2)**: Max IOPS: 64000, Max Throughput 1000 Mib/S, 4GB-16TB Volume size
 * **Throughput HDD(sc1)**: Max IOPS: 500, Max Throughput 500 MiB/S, Low storage cost, 500GB-16TB Volume size
 * **Cold HDD(st1)**: Max IOPS: 250, Max Throughput 250 Mib/S, Lowest storage cost, 500GB-16TB Volume size
+* RAID - Redundant Array of Independent Disk
+* RAID0 - does stripping no mirroring hence no redundant data, use for high IOPS
+* RAID1 - does mirroring and maintain redundant copy of data, not useful for high IOPS, used for redundancy/durability
+* RAID10 - does both stripping and mirroring, can be used for both high IOPS and redundancy
