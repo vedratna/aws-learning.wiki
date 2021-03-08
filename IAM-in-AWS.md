@@ -76,7 +76,7 @@ more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_acco
 > 4. When on-premise user try to access AWS, it would be redirected to single sign on page(login page with Idp).
 > 5. In response to logged in request, Idp provides SAML assertion.
 > 6. AssumeRoleWithSAML API request has been made along with SAML assertion, ARN of SAML provider and ARN of the Role to assume. It can also pass subset of the permission to restrict the access than what actual role has. In response it will get Access Key, Secret Access Key, Session token and expiry time.
-* To GetFedrationToken through Identity Broker/Proxy
+* To GetFederationToken through Identity Broker/Proxy
 > 1. When Corporate Identity Provider doesn't support SAML 2.0, this is the way to get temporary token using corporate credentials.
 > 2. IAM user is created for Identity Broker on AWS with required permissions.
 > 3. When User logs in using corporate credentials, Identity Broker verifies it with Corporate Identity Provider.
