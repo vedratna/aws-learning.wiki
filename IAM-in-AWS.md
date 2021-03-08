@@ -59,3 +59,4 @@ more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_acco
   ]
 }
 ```
+* Resource based policy is supported by few services only:s3 buckets, glacier vault, sqs and sns. For rest of the service you have to assume role for cross account access. 
