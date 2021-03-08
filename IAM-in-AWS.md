@@ -60,3 +60,6 @@ more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_acco
 }
 ```
 * Resource based policy is supported by few services only:s3 buckets, glacier vault, sqs and sns. For rest of the service you have to assume role for cross account access. 
+* Cross Account access: For example Account A user x would like to assume the role on Account B in this case
+> * Account A should have role that user x can be assigned that permits it to `sts:AssumeRole` on resource `arn:aws:iam::AccountB/rolex`
+> * Account B should have trust policy that allows Account A to assumeRole in Account B and then Account B should have rolex that allows required resource access to principal `AWS:arn:aws:iam::AccountA/root`
