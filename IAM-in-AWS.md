@@ -64,3 +64,8 @@ more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_acco
 > * Account A should have role that user x can be assigned that permits it to `sts:AssumeRole` on resource `arn:aws:iam::AccountB/rolex`
 > * Account B should have trust policy that allows Account A to assumeRole in Account B and then Account B should have rolex that allows required resource access to principal `AWS:arn:aws:iam::AccountA/root`
 > * AssumeRole, AssumeRoleWithSAML, AssumeRoleWithWebIdentity and GetFederationToken API can also sent set of permission attached with request. It should be subset of actual permission associated with the role at destination or trusting account. Sending permission policy along with api request is not supported by GetSessionToken API
+* To AssumeRoleWithWebIdentity inside our own web app
+> 1. Register your app with aws recognized Idp (Amazon, Google, Facebook....) and get's an AppID.
+> 2. Create a role for AppID that has all required permission
+> 3. User need to be login to web app using one of the Idp using loging credential to the Idp.
+> 4. Once loggedIn Idp provides OIDC ID token that should be passed with AssumeRoleWithWebIdentity api request to get temporary credentials (access key, secret access key, session token) that can be used to access permitted aws services.
