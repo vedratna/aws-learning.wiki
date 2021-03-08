@@ -69,3 +69,10 @@ more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_acco
 > 2. Create a role for AppID that has all required permission
 > 3. User need to be login to web app using one of the Idp using loging credential to the Idp.
 > 4. Once loggedIn Idp provides OIDC ID token that should be passed with AssumeRoleWithWebIdentity api request to get temporary credentials (access key, secret access key, session token) that can be used to access permitted aws services.
+* To AssumeRoleWithSAML
+> 1. Any Idp that supports SMAL 2.0 can be identity provider for SAML authentication and authrozation. (Micorosoft AD)
+> 2. On-premise Idp needs to be registered in AWS and also role needs to be created for the Idp.
+> 3. Similarly AWS should also be registered as trusted entity inside Idp
+> 4. When on-premise user try to access AWS, it would be redirected to single sign on page(login page with Idp).
+> 5. In response to logged in request, Idp provides SAML assertion.
+> 6. AssumeRoleWithSAML API request has been made along with SAML assertion, ARN of SAML provider and ARN of the Role to assume. It can also pass subset of the permission to restrict the access than what actual role has. In response it will get Access Key, Secret Access Key, Session token and expiry time.
