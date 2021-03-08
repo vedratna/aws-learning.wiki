@@ -63,3 +63,4 @@ more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_acco
 * Cross Account access: For example Account A user x would like to assume the role on Account B in this case
 > * Account A should have role that user x can be assigned that permits it to `sts:AssumeRole` on resource `arn:aws:iam::AccountB/rolex`
 > * Account B should have trust policy that allows Account A to assumeRole in Account B and then Account B should have rolex that allows required resource access to principal `AWS:arn:aws:iam::AccountA/root`
+> * AssumeRoleWithSAML and AssumeRoleWithWebIdentity API can also sent set of permission attached with request. It should be subset of actual permission associated with the role at destination or trusting account.
