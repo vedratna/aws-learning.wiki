@@ -107,7 +107,7 @@ You can also use CloudWatch Events to schedule automated actions that self-trigg
 AWS cloudTrail is a service that enables governance, compliance, operational auditing and risk auditing of an AWS account. With AWS CloudTrail, it is possible to log, continuously monitor and retain events related to API calls across an AWS infrastructure.<br>
 * CloudTrail logging which sends CloudTrail events to s3 bucket is not enabled by default. Trail is the configuration that enables delivery of events to the s3 bucket you specify.
 <br>**There are two types of trails**<br>
-1. Trails that apply to All Regions
+1. Trails that apply to All Regions: This is recommended by AWS and it has advantage that single s3 bucket in one region can be configured to collect logs from all the regions. In case of third party audit, limited access can be given to single s3 bucket where all trails from all regions are getting stored when applied to all regions is chosen.
 1. Trails that apply to One Regions
 
 * AWS CloudTrail supports five trails per region
