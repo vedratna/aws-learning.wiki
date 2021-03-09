@@ -114,6 +114,8 @@ AWS cloudTrail is a service that enables governance, compliance, operational aud
 * By default log files are encrypted using Amazon S3 Server-Side Encryption(SSE).
 * Log files are written in json format
 * Log file name is in format `bucket/prefix/AWSLogs/AccountID/CloudTrail/region/YYYY/MM/DD/file_name.json.gz`
+* Apart from all regions, it is also possible to write logs in to single s3 bucket on specific account from multiple accounts. For that s3 bucket should have proper bucket policy that permits cross account write access to cloud trail from different accounts. Here cross account assume role won't work as cloud trail needs to read the logs on original account and write it to s3 bucket.
+* In case of Auditing by third party account it makes sense to use assume role.
 
 ## AWS Config
 AWS Config is a fully managed service that provides AWS resource inventory, configuration history and configuration change notifications to enable security and governance. AWS Config can discover existing AWS resource, export a complete inventory of AWS resources with all configuration details and determine how a resource was configured at any point in time.
