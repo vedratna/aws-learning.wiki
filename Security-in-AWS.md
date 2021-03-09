@@ -1,3 +1,4 @@
+* Promiscuous IDS (Intrusion Detect System) is not allowed in AWS as this listens to all traffic comes to physical host at hyperviser level.
 ## AWS Inspector
 Amazon Inspector is an automated security assessment service that helps improve the security and compliance of applications deployed on AWS. Amazon Inspector automatically assesses applications for vulnerabilities or deviations from best practices. After performing an assessment, Amazon Inspector produces a detailed list of security findings prioritized by level of severity.
 
