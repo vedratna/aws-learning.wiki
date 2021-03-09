@@ -82,12 +82,6 @@ aws ec2 describe-instances-status --instance-ids [Instance ID]
 1. *Impaired* means volume has either Stalled or is Not Available.
 1. *Insufficient Data* means insufficient data to determine the status.
 
-<br>**What to monitor for Amazon ElasticCache(Memcached and Redis):**<br>
-1. CPUUtilization
-1. SwapUsage
-1. Evictions
-1. ConcurrentConnections
-
 <br>**Some Common Metrics Used for Monitoring**<br>
 1. VolumeQueueLength
 1. DatabaseConnections
@@ -111,6 +105,7 @@ You can also use CloudWatch Events to schedule automated actions that self-trigg
 * Amazon EventBridge is the preferred way to manage your events. CloudWatch Events and EventBridge are the same underlying service and API, but EventBridge provides more features. Changes you make in either CloudWatch or EventBridge will appear in each console.
 ## AWS CloudTrail
 AWS cloudTrail is a service that enables governance, compliance, operational auditing and risk auditing of an AWS account. With AWS CloudTrail, it is possible to log, continuously monitor and retain events related to API calls across an AWS infrastructure.<br>
+* CloudTrail logging which sends CloudTrail events to s3 bucket is not enabled by default. Trail is the configuration that enables delivery of events to the s3 bucket you specify.
 <br>**There are two types of trails**<br>
 1. Trails that apply to All Regions
 1. Trails that apply to One Regions
