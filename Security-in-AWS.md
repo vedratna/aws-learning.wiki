@@ -3,7 +3,7 @@ Amazon Inspector is an automated security assessment service that helps improve 
 
 ## AWS Web Application Firewall (AWS WAF)
 AWS Web Application Firewall (AWS WAF) is a web application firewall that helps protect web application from attacks by allowing you to configure rules that allow, block or monitor web requests based on conditions that you define. These conditions include IP addresses, HTTP headers, HTTP body, Uniform Resource Identifier (URI) strings, SQL injection and cross-site scripting. As the underlying service receives requests for your websites, it forwards those requests to AWS WAF for inspection against your rules. Once a request meets a condition defined in your rules, AWS WAF instructs the underlying services either to block or allow the request based on the action you define. AWS WAF is tightly integrated with Amazon CloudFront and the Application Load Balancer. When WAF is used with CloudFront, rules run in all AWS edge locations around the world close to your end users.
-* It is mainly used to protect against cross site scripting and sql injection kind of attacks.
+* It is mainly used to protect against cross site scripting(XSS) and sql injection kind of attacks.
 ## AWS Trusted Advisor 
 The AWS Trusted Advisor customer support service not only monitors cloud performance and resiliency, but also cloud security. AWS Trusted Advisor inspects your AWS environment and makes recommendations when opportunities may exist to save money, improve system performance or close security gaps. Advisor will advise you on cost optimization, performance, fault tolerance and security. Some of the security options are free but all of optimization, performance and fault tolerance options and other security options are chargeable.
 
