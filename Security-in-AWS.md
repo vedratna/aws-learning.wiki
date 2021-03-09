@@ -6,6 +6,7 @@ AWS Web Application Firewall (AWS WAF) is a web application firewall that helps 
 * It is mainly used to protect against cross site scripting(XSS) and sql injection kind of attacks.
 * It has WACL (Web Access Control List) that contains condition/group of conditions that evaluates the incoming request as allow, block or count.
 * Count would be useful to Identify and prevent DDOS. WACL can have a rule that if count of requests from same IP is more than defined limit than just block it.
+* IPSet can be used in Allow and block rule. In other words IPs can be whitelisted or blacklisted.
 ## AWS Trusted Advisor 
 The AWS Trusted Advisor customer support service not only monitors cloud performance and resiliency, but also cloud security. AWS Trusted Advisor inspects your AWS environment and makes recommendations when opportunities may exist to save money, improve system performance or close security gaps. Advisor will advise you on cost optimization, performance, fault tolerance and security. Some of the security options are free but all of optimization, performance and fault tolerance options and other security options are chargeable.
 
