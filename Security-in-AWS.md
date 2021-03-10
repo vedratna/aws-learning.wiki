@@ -44,3 +44,11 @@ The AWS Trusted Advisor customer support service not only monitors cloud perform
 * Secret Manager always encrypts data at rest while Parameter store has an option to store it in plain text as well.
 * Secret Manager is chargeable 0.40$/secret/month and 0.05$ per 10K APIs on the other hand standard Parameter store is free and Advance is chargeable
 * For Parameter store maximum parameter size is 4KB for standard and 8KB for advance. For secret manager maximum secret size is 64KB
+
+## Amazon Macie
+* Amazon Macie is a fully managed data security and privacy service
+* It uses Machine learning and pattern matching to analyze and protect data
+* It automatically provides inventory of S3 bucket those are unencrypted, publicly accessible and s3 buckets shared with other account outside of AWS Organizations.
+* Using Machine learning it also notifies about sensitive data like PII. (useful for HIPAA)
+* It can send finding to Eventbridge that can trigger step function to take remediate action.
+* Macie can provide this functionality to multiple accounts from one Macie account.
