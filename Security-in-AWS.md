@@ -31,7 +31,7 @@ The AWS Trusted Advisor customer support service not only monitors cloud perform
 * Predefined package rules created by AWS security team are the core of AWS inspector assessment
 * It can do
 > * Host Assessment (requires Inspector Agent on EC2)
->> Data from Agent to Inspector is sent in TLS almost at real time
+> > * Data from Agent to Inspector is sent in TLS almost at real time
 > * Network Assessment
->> Inspector analyzes network configuration of subject aws environments for vulnerabilities 
-> Either assessment can be configured to do only once or weekly
+> > * Inspector analyzes network configuration of subject aws environments for vulnerabilities.
+> * Either assessment can be configured to do only once or weekly
