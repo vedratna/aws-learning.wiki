@@ -43,4 +43,4 @@ The AWS Trusted Advisor customer support service not only monitors cloud perform
 * Password for supported DB like RDS, EMR, Farget, SegMaker, IOT Greengrass, ECS, Codebuild can be rotated automatically or ondemand. Lambda function is required to rotate password or oauth secrets for other dbs.
 * Secret Manager always encrypts data at rest while Parameter store has an option to store it in plain text as well.
 * Secret Manager is chargeable 0.40$/secret/month and 0.05$ per 10K APIs on the other hand standard Parameter store is free and Advance is chargeable
-* For Parameter store maximum parameter size is 4KB for standard and 8KB for advance. For secret manager Maximum secret size is 64KB
+* For Parameter store maximum parameter size is 4KB for standard and 8KB for advance. For secret manager maximum secret size is 64KB
