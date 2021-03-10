@@ -34,4 +34,4 @@ The AWS Trusted Advisor customer support service not only monitors cloud perform
 > > * Data from Agent to Inspector is sent in TLS almost at real time
 > * Network Assessment
 > > * Inspector analyzes network configuration of subject aws environments for vulnerabilities.
-> * Either assessment can be configured to do only once or weekly
+* Either assessment can be configured to do only once or weekly
