@@ -1,6 +1,4 @@
 * Promiscuous IDS (Intrusion Detect System) is not allowed in AWS as this listens to all traffic comes to physical host at hyperviser level.
-## AWS Inspector
-Amazon Inspector is an automated security assessment service that helps improve the security and compliance of applications deployed on AWS. Amazon Inspector automatically assesses applications for vulnerabilities or deviations from best practices. After performing an assessment, Amazon Inspector produces a detailed list of security findings prioritized by level of severity.
 
 ## AWS Web Application Firewall (AWS WAF)
 AWS Web Application Firewall (AWS WAF) is a web application firewall that helps protect web application from attacks by allowing you to configure rules that allow, block or monitor web requests based on conditions that you define. These conditions include IP addresses, HTTP headers, HTTP body, Uniform Resource Identifier (URI) strings, SQL injection and cross-site scripting. As the underlying service receives requests for your websites, it forwards those requests to AWS WAF for inspection against your rules. Once a request meets a condition defined in your rules, AWS WAF instructs the underlying services either to block or allow the request based on the action you define. AWS WAF is tightly integrated with Amazon CloudFront and the Application Load Balancer. When WAF is used with CloudFront, rules run in all AWS edge locations around the world close to your end users.
@@ -27,3 +25,13 @@ The AWS Trusted Advisor customer support service not only monitors cloud perform
 * We can upload list of trusted IP addresses so that Guard Duty will not create finding for them.
 * Data would be encrypted in transit and at rest.
 * Charges applied for CloudTrail logs, vpc flow logs and DNS logs analyses.
+
+## AWS Inspector
+* It is security assessment service that helps in improving applications' security compliance by finding network vulnerabilities, security exposure and any deviation from security best practices. 
+* Predefined package rules created by AWS security team are the core of AWS inspector assessment
+* It can do
+> * Host Assessment (requires Inspector Agent on EC2)
+>> Data from Agent to Inspector is sent in TLS almost at real time
+> * Network Assessment
+>> Inspector analyzes network configuration of subject aws environments for vulnerabilities 
+> Either assessment can be configured to do only once or weekly
