@@ -37,3 +37,7 @@ The AWS Trusted Advisor customer support service not only monitors cloud perform
 * Either assessment can be configured to do only once or weekly
 * Guard Duty Analyzes logs to create findings it is more like IDS at the other end Inspector analyzes EC2 instances or application to find vulnerabilities.
 * Scope of Guard is at account level while Inspector is useful for EC2 or Group of EC2.
+
+## AWS Secret Manager
+* As name suggests it manages secrets mainly of storage or db endpoint credentials. Automatic Secret (Password) rotation and Audit makes it better than parameter store for secret store.
+* Password for supported DB like RDS, EMR, Farget, SegMaker, IOT Greengrass, ECS, Codebuild can be rotated automatically or ondemand. Lambda function is required to rotate password or oauth secrets for other dbs.
