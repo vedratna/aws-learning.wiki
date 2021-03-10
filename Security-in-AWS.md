@@ -35,3 +35,5 @@ The AWS Trusted Advisor customer support service not only monitors cloud perform
 > * Network Assessment
 > > * Inspector analyzes network configuration of subject aws environments for vulnerabilities.
 * Either assessment can be configured to do only once or weekly
+* Guard Duty Analyzes logs to create findings it is more like IDS at the other end Inspector analyzes EC2 instances or application to find vulnerabilities.
+* Scope of Guard is at account level while Inspector is useful for EC2 or Group of EC2.
