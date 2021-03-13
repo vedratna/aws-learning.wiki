@@ -15,4 +15,15 @@
 1. DHCP traffic.
 1. Traffic to and from 169.254.169.254 for instance metadata.
 1. Traffic to reserved ip addresses for default VPC router.
-* VPC endpoints for s3 is used to access s3 internally from private subnet within the same region. Ec2 instance created in private subnet with custom route to VPC endpoints and appropriate role attached, is capable of accessing s3 within the same region, but s3 command needs --region to be specified explicitly. For example `aws s3 ls` times out but `aws s3 ls --region ap-south-1` works.
+* When you create a VPC using Amazon VPC, Route 53 Resolver automatically answers DNS queries for local VPC domain names for EC2 instances (ec2-192-0-2-44.compute-1.amazonaws.com) and records in private hosted zones (acme.example.com). For all other domain names, Resolver performs recursive lookups against public name servers.
+* You also can integrate DNS resolution between Resolver and DNS resolvers on your network by configuring forwarding rules. Your network can include any network that is reachable from your VPC, such as the following:
+> - The VPC itself
+> - Another peered VPC
+> - An on-premises network that is connected to AWS with AWS Direct Connect, a VPN, or a network address translation (NAT) gateway
+* VPC sharing allows customers to share subnets with other AWS accounts within the same AWS Organization. This is a very powerful concept that allows for a number of benefits:
+> - Separation of duties: centrally controlled VPC structure, routing, IP address allocation.
+> - Application owners continue to own resources, accounts, and security groups.
+> - VPC sharing participants can reference security group IDs of each other.
+> - Efficiencies: higher density in subnets, efficient use of VPNs and AWS Direct Connect.
+> - Hard limits can be avoided, for example, 50 VIFs per AWS Direct Connect connection through simplified network architecture.
+> - Costs can be optimized through reuse of NAT gateways, VPC interface endpoints, and intra-Availability Zone traffic.
