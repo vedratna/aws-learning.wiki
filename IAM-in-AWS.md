@@ -81,3 +81,6 @@ more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_acco
 > 2. IAM user is created for Identity Broker on AWS with required permissions.
 > 3. When User logs in using corporate credentials, Identity Broker verifies it with Corporate Identity Provider.
 > 4. On successful verification Identity Broker, using it's IAM User credentials, makes a request to get temporary token either with same permission it has or attached the policy with subset of that permission and once get it, it would be passed to the user/app/browser that can use it for aws access
+
+* AWS SSO supports only SAML 2.0–based applications so an OpenID Connect-compatible solution will not work for this scenario.
+* Build a custom OpenID Connect-compatible solution for the user authentication functionality. Use Amazon Cognito Identity Pools for authorizing access to AWS resources is correct. The custom OpenID Connect-compatible solution will allow users to log in from their mobile application much like a single sign-on functionality. Amazon Cognito Identity Pool will provide temporary tokens to federated users for accessing AWS resources.
