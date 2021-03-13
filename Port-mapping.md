@@ -1,2 +1,0 @@
-* NFS -> 2049 (TCP/UDP)
-* DNS -> 53 (UDP/UDP)
