@@ -35,3 +35,4 @@ Access logging is an optional feature of Elastic Load Balancing that is disabled
 * Amazon Redshift cluster is created in single AZ. However you can restore backup in different AZ as well as you can copy snapshot to different region. 
 * Amazon Redshift spectrum can be used to query large amount of s3 data directly. When Redshift cluster need to do compute/query operation on very large amount of s3 data, it forwards query to redshift spectrum, who queries data and returns result back to redshift where final computation happens.
 * EMR Kinesis Connector enables EMR to read and analyze kinesis stream data through simple pig or hive script. Without connector EMR needs some independent stream processing application for the same.
+* Step Functions do not directly support Mechanical Turk. You will need to use Amazon SWF for this scenario.
