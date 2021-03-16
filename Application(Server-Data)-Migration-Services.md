@@ -3,6 +3,8 @@ Use to migrate on-premise infrastructure to AWS. Data Migration Involved multipl
 * Amazon Athena and Quicksight can be used to analysed gathered information.
 * Amazon SMS (Server Migration Service) and Amazon DMS (Data Migration Service) are used to migrate the data.
 * Migration can be tracked through Migration Hub.
+* The **AWS Cloud Adoption Readiness Tool (CART)** helps organizations of all sizes develop efficient and effective plans for cloud adoption and enterprise cloud migrations. This 16-question online survey and assessment report details your cloud migration readiness across six perspectives including business, people, process, platform, operations, and security. Once you complete a CART survey, you can provide your contact details to download a customized cloud migration assessment that charts your readiness and what you can do to improve it. This tool is designed to help organizations assess their progress with cloud adoption and identify gaps in organizational skills and processes.
+
 # Application Discovery Service
 Two type of Application Discovery Service
 1. Agent less discovery connector
@@ -44,5 +46,3 @@ needs to be installed inside VM that is second type.
 * Source can be Aurora, Mysql, Postgres, Sql Server, Oracle, S3, SAP, Mariadb, MongoDB, DB2
 * Target can be Aurora, Mysql, Postgres, Sql Server, Oracle, S3, SAP, Mariadb, Dynamodb, Redshift, Elastic Search, Kinesis Data Stream, DocumentDB
 * From incompatible Source to compatible target migration, Schema Conversion Tool (SCT) can be used for data migration. (Example Casandra to Dynamodb) 
-* The **AWS Cloud Adoption Readiness Tool (CART)** helps organizations of all sizes develop efficient and effective plans for cloud adoption and enterprise cloud migrations. This 16-question online survey and assessment report details your cloud migration readiness across six perspectives including business, people, process, platform, operations, and security. Once you complete a CART survey, you can provide your contact details to download a customized cloud migration assessment that charts your readiness and what you can do to improve it. This tool is designed to help organizations assess their progress with cloud adoption and identify gaps in organizational skills and processes.
-
