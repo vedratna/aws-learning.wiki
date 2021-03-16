@@ -1,6 +1,18 @@
 * Maximum Size: 5TB
 * Largest Object in a single PUT: 5GB
 * Recommended to use multipart upload if object is larger than 100MB
+* **Amazon S3 Transfer Acceleration** enables fast, easy, and secure transfers of files over long distances between your client and an S3 bucket. Transfer Acceleration takes advantage of Amazon CloudFront’s globally distributed edge locations. As the data arrives at an edge location, data is routed to Amazon S3 over an optimized network path.
+* You might want to use Transfer Acceleration on a bucket for various reasons, including the following:
+> - You have customers that upload to a centralized bucket from all over the world.
+> - You transfer gigabytes to terabytes of data on a regular basis across continents.
+> - You are unable to utilize all of your available bandwidth over the Internet when uploading to Amazon S3.
+* You can transfer data to and from the acceleration-enabled bucket by using one of the following s3-accelerate endpoint domain names:
+> - s3-accelerate.amazonaws.com – to access an acceleration-enabled bucket.
+> - s3-accelerate.dualstack.amazonaws.com – to access an acceleration-enabled bucket over IPv6. Amazon S3 dual-stack endpoints support requests to S3 buckets over IPv6 and IPv4.
+* You can point your Amazon S3 PUT object and GET object requests to the s3-accelerate endpoint domain name after you enable Transfer Acceleration. After Transfer Acceleration is enabled, it can take up to 20 minutes for you to realize the performance benefit. However, the accelerate endpoint will be available as soon as you enable Transfer Acceleration.
+
+
+
 * S3 storage classes/tiers: standard, intelligent tiering, standard IA, standard one oz IA, s3 Glacier, s3 Glacier Deep Archive
 * The S3 Intelligent-Tiering storage class is designed to optimize costs by automatically moving data to the most cost-effective access tier, without performance impact or operational overhead. It works by storing objects in two access tiers: one tier that is optimized for frequent access and another lower-cost tier that is optimized for infrequent access. For a small monthly monitoring and automation fee per object, Amazon S3 monitors access patterns of the objects in S3 Intelligent-Tiering, and moves the ones that have not been accessed for 30 consecutive days to the infrequent access tier. If an object in the infrequent access tier is accessed, it is automatically moved back to the frequent access tier. There are no retrieval fees when using the S3 Intelligent-Tiering storage class, and no additional tiering fees when objects are moved between access tiers. It is the ideal storage class for long-lived data with access patterns that are unknown or unpredictable.
 * S3 standard: replicated >= 3 AZ, 
