@@ -2,10 +2,8 @@
 * Placement Group
 * By default limits for no. of EC2 instances per region is 20.
 * Bastion Host is used to SSH/RDP ec2 instances created in private subnet. Bastion Host itself is created in public subnet.
-* EBS SSD Volumes:
-1. gp2: General Purpose SSD (support at max 10000 IOPS and min 100 IOPS)
-2. io1: Provisioned IOPS (support at max 32000 IOPS)
 * for gp2 every 1GB of EBS volume, 3 IOPS are provisioned. So if you want to increase IOPS performance in gp2, increase your volume. Volume increase upto 3333 Gb for gp2 can increase IOPS performance as it reaches to the limit of 10000 IOPS and after that increase in volume won't increase the IOPS performance. To increase it further migrate to io1. for io1 50 IOPS are provisioned per 1GB upto 32000 IOPS.
+* AWS Fargate is a serverless compute engine for containers that works with both Amazon Elastic Container Service (ECS) and Amazon Elastic Kubernetes Service (EKS). Fargate removes the need to provision and manage servers, lets you specify and pay for resources per application, and improves security through application isolation by design. Fargate allocates the right amount of compute, eliminating the need to choose instances and scale cluster capacity. Fargate runs each task or pod in its own kernel providing the tasks and pods their own isolated compute environment.
 * Static IP can be provided by Network Load Balancer one per subnet. You can place your Application Load Balancer (layer 7) behind Network Load Balancer (Layer 3) to get advantage of both
 ### EC2 Instance Types
 * **General Purpose**: **T3**(burstable general purpose), T3a(AMD), **M5**(latest general purpose), M5a(AMD), M5n(improved network throughput), **M6g**(powered by Arm-based AWS Graviton2 processors), **A1** (Arm based workloads)
