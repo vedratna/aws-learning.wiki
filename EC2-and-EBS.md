@@ -25,3 +25,5 @@
 * RAID0 - does stripping no mirroring hence no redundant data, use for high IOPS
 * RAID1 - does mirroring and maintain redundant copy of data, not useful for high IOPS, used for redundancy/durability
 * RAID10 - does both stripping and mirroring, can be used for both high IOPS and redundancy
+* Oracle RAC is not supported by RDS. That is why you need to deploy the database in an EC2 instance and then either create a shell script to automate the backup or use the Data Lifecycle Manager to automate the process. An Oracle Real Application Clusters (RAC) One Node option provides virtualized servers on a single machine. This provides an 'always on' availability for single-instance databases for a fraction of a cost.
+* Amazon Data Lifecycle Manager (DLM) for EBS Snapshots provides a simple, automated way to back up data stored on Amazon EBS volumes. You can define backup and retention schedules for EBS snapshots by creating lifecycle policies based on tags. With this feature, you no longer have to rely on custom scripts to create and manage your backups.
