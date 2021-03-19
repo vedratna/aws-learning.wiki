@@ -59,6 +59,9 @@ more [here](https://github.com/linuxacademy/aws-csa-pro-2019/tree/master/01_acco
   ]
 }
 ```
+* There are a lot of available AWS Managed Policies that you can directly attach to your IAM Users, such as Administrator, Billing, Database Administrator, Data Scientist, Developer Power User, Network Administrator, Security Auditor, System Administrator and many others.
+* For Administrators, you can use the AWS managed policy name: AdministratorAccess if you want to provision full access to a specific IAM User. This will enable the user to delegate permissions to every service and resource in AWS as this policy grants all actions for all AWS services and for all resources in the account.
+* For Developer Power Users, you can use the AWS managed policy name: PowerUserAccess if you have users who perform application development tasks. This policy will enable them to create and configure resources and services that support AWS aware application development. The first statement of this policy uses the NotAction element to allow all actions for all AWS services and for all resources except AWS Identity and Access Management and AWS Organizations. The second statement grants IAM permissions to create a service-linked role. This is required by some services that must access resources in another service, such as an Amazon S3 bucket. It also grants Organizations permissions to view information about the user's organization, including the master account email and organization limitations.
 * Resource based policy is supported by few services only:s3 buckets, glacier vault, sqs and sns. For rest of the service you have to assume role for cross account access. 
 * Cross Account access: For example Account A user x would like to assume the role on Account B in this case
 > * Account A should have role that user x can be assigned that permits it to `sts:AssumeRole` on resource `arn:aws:iam::AccountB/rolex`
