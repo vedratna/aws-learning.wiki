@@ -10,7 +10,12 @@
 > - s3-accelerate.amazonaws.com – to access an acceleration-enabled bucket.
 > - s3-accelerate.dualstack.amazonaws.com – to access an acceleration-enabled bucket over IPv6. Amazon S3 dual-stack endpoints support requests to S3 buckets over IPv6 and IPv4.
 * You can point your Amazon S3 PUT object and GET object requests to the s3-accelerate endpoint domain name after you enable Transfer Acceleration. After Transfer Acceleration is enabled, it can take up to 20 minutes for you to realize the performance benefit. However, the accelerate endpoint will be available as soon as you enable Transfer Acceleration.
-
+* Server-side encryption is about protecting data at rest. Using server-side encryption with customer-provided encryption keys (SSE-C) allows you to set your own encryption keys. When you upload an object, Amazon S3 uses the encryption key you provide to apply AES-256 encryption to your data and removes the encryption key from memory. Amazon S3 will reject any requests made over HTTP when using SSE-C. For security reasons, it is recommended that you consider any key you send erroneously using HTTP to be compromised. You should discard the key and rotate as appropriate.
+* For Amazon S3 REST API calls, you have to include the following HTTP Request Headers:
+> * x-amz-server-side-encryption-customer-algorithm
+> * x-amz-server-side-encryption-customer-key
+> * x-amz-server-side-encryption-customer-key-MD5
+* For presigned URLs, you should specify the algorithm using the x-amz-server-side-encryption-customer-algorithm request header.
 
 
 * S3 storage classes/tiers: standard, intelligent tiering, standard IA, standard one oz IA, s3 Glacier, s3 Glacier Deep Archive
