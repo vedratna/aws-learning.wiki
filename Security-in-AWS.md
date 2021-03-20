@@ -37,6 +37,7 @@ The AWS Trusted Advisor customer support service not only monitors cloud perform
 * Either assessment can be configured to do only once or weekly
 * Guard Duty Analyzes logs to create findings it is more like IDS at the other end Inspector analyzes EC2 instances or application to find vulnerabilities.
 * Scope of Guard is at account level while Inspector is useful for EC2 or Group of EC2.
+* You can use Amazon Inspector to conduct a detailed scan for CVE in your fleet of EC2 instances. Amazon Inspector offers predefined software called an agent that you can optionally install in the operating system of the EC2 instances that you want to assess. Amazon Inspector also has rules packages that help verify whether the EC2 instances in your assessment targets are exposed to common vulnerabilities and exposures (CVEs). Attacks can exploit unpatched vulnerabilities to compromise the confidentiality, integrity, or availability of your service or data. The CVE system provides a reference method for publicly known information security vulnerabilities and exposures.
 
 ## AWS Secret Manager
 * As name suggests it manages secrets mainly of storage or db endpoint credentials. Automatic Secret (Password) rotation and Audit makes it better than parameter store for secret store.
