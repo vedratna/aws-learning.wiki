@@ -8,3 +8,6 @@
 2. CIS Benchmarking
 3. Security Best Practices
 4. Network Reachability (This doesn't require Inspector Agent to be installed on EC2) 
+
+# AWS WAF
+* It can be associated with CloudFront, APIGateway and ALB only.
