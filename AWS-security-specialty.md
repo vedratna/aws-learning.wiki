@@ -11,3 +11,6 @@
 
 # AWS WAF
 * It can be associated with CloudFront, APIGateway and ALB only.
+* You can create RuleGroup that contains multiple rules and can be used across multiple WACLs.
+
+* Some Detail Descriptions can be read [here](https://github.com/vedratna/aws-learning/wiki/Security-in-AWS)
