@@ -14,3 +14,28 @@
 * You can create RuleGroup that contains multiple rules and can be used across multiple WACLs.
 
 * Some Detail Descriptions can be read [here](https://github.com/vedratna/aws-learning/wiki/Security-in-AWS)
+
+# AWS System Manager
+# AWS CloudWatch Logs
+* EC2 IAM Role policy to enable CloudWatch log agent to push logs to CloudWatch Logs. This enables CloudWatch Agent to create CloudWatch LogGroup -> LogStream and push Log events.
+```
+{
+"Version": "2012-10-17",
+"Statement": [
+  {
+    "Effect": "Allow",
+    "Action": [
+      "logs:CreateLogGroup",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents",
+      "logs:DescribeLogStreams"
+    ],
+    "Resource": [
+      "arn:aws:logs:*:*:*"
+    ]
+  }
+ ]
+}
+```
+* Modify the `/etc/awslogs/awscli.conf` configuration file to include the region where you want the log group to be created
+* `/etc/aws_logs/awslogs.conf` has a configuration that defines log group name, log stream name etc.
