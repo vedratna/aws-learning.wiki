@@ -39,3 +39,11 @@
 ```
 * Modify the `/etc/awslogs/awscli.conf` configuration file to include the region where you want the log group to be created
 * `/etc/aws_logs/awslogs.conf` has a configuration that defines log group name, log stream name etc.
+
+# AWS Trusted Adviser
+* Business Plan gives following checks
+> * Cost Optimisation
+> * Performance
+> * Security
+> * Fault Tolerence
+> * Service Limit
