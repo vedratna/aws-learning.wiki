@@ -49,3 +49,7 @@
 > * Service Limit
 * Free tier has limited service only on security and performance
 * Business tier can get weekly updates via email
+
+# Flow Logs
+* Flow logs can be enabled at VPC level or at Subnet level or at Network Interface level
+* Format of log line of Flow logs [???]
