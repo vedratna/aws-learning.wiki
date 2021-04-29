@@ -47,3 +47,5 @@
 > * Security
 > * Fault Tolerence
 > * Service Limit
+* Free tier has limited service only on security and performance
+* Business tier can get weekly updates via email
