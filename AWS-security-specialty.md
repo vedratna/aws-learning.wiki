@@ -52,4 +52,21 @@
 
 # Flow Logs
 * Flow logs can be enabled at VPC level or at Subnet level or at Network Interface level
-* Format of log line of Flow logs [???]
+* Format of log line of Flow logs 
+```
+2 18208607422 eni-fa865da4 172.31.10.50 172.31.10.69 443 10828 6 2 112 1527046252 1527046310 ACCEPT OK
+```
+1. version         -  The VPC Flow Logs Version
+2. account-id    -  AWS Account ID
+3. interface-id   -  The network interface id
+4. srcaddr        -  The source address
+5. destaddr       -  Destination Address
+6. src port         -  Source Port
+7. dest port       -  Destination Port
+8. protocol        -  The protocol number
+9. packets         -  Number of packets transferred 
+10. bytes             -  Number of bytes transferred
+11. start               -  Start time in unix seconds 
+12. end                -  End time in unix seconds
+13. action            -  ACCEPT or REJECT
+14. log status      -  Logging status of flow log
