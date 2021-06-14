@@ -5,6 +5,7 @@
 * Findings can be suppressed using various finding types in case those findings are known and you wanted to remove them from the finding list to avoid the noise
 * GuardDuty supports threatened ip list. Guard Duty will generate findings if it founds any ip from threatened list inside logs.
 * https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-active.html
+* It is possible to centralised GuardDuty findings of various accounts into one Master account by adding those accounts as member accounts to the Master account
 
 # AWS Inspector
 * Four types of scan
