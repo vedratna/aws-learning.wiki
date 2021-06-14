@@ -1,6 +1,7 @@
 # Amazon GardDuty
 * It reads only CludTrail logs, VPC flow logs and AWS DNS logs
 * GuardDuty will only monitor route53 for DNS logs; it won't monitor Active Directory or any other Custom DNS logs
+* GuardDuty allows customer to generate their own trusted ip list. GuardDuty won't generate findings for trusted ips.
 * https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_finding-types-active.html
 
 # AWS Inspector
