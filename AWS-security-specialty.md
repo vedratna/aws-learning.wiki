@@ -1,3 +1,4 @@
+* Disabling/Removing compromised access keys doesn't prevent user from accessing resources through temporary credentials generated through same user access keys. (For example through get-session-token api, until it expires). Best way to prevent access in this case would be add `All Deny` in line policy for the IAM User whose access key is compromised.
 # Amazon GardDuty
 * It reads only CludTrail logs, VPC flow logs and AWS DNS logs
 * GuardDuty will only monitor route53 for DNS logs; it won't monitor Active Directory or any other Custom DNS logs
