@@ -1,6 +1,7 @@
 * Disabling/Removing compromised access keys doesn't prevent user from accessing resources through temporary credentials generated through same user access keys. (For example through get-session-token api, until it expires). Best way to prevent access in this case would be add `All Deny` in line policy for the IAM User whose access key is compromised.
 * When you import key material into a CMK, the CMK is permanently associated with that key material. You can reimport the same key material, but you cannot import different key material into that CMK. Also, you cannot enable automatic key rotation for a CMK with imported key material. However, you can manually rotate a CMK with imported key material.
 * Interesting use case: https://www.1strategy.com/blog/2018/01/09/ec2-encrypted-ebs-and-iam-users/
+* In case of assume role, trust relationship should be added to role that allows specific service to assume that role
 # Amazon GardDuty
 * It reads only CludTrail logs, VPC flow logs and AWS DNS logs
 * GuardDuty will only monitor route53 for DNS logs; it won't monitor Active Directory or any other Custom DNS logs
