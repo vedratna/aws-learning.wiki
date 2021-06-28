@@ -1,3 +1,9 @@
+* Dedicated instances may share the hardware with other EC2 instances that belong to the same AWS accounts.
+* Dedicated Host is a physical server that allows us to use our existing per-socket, per-core or even per-VM based software licenses which includes Windows Server, SUSE, and various others.With dedicated hosts, we can use the same physical server over time, even if the instance is stopped and started.
+* If we create a new instance from AMI of older instance, the public key specified while AMI creation will be appended to the authorized_keys file. In short older public key added through older instance would remain there.
+* Deleting the key-pair from the console will not delete the associated key from the EC2 instance.
+* With IPTABLES, you can block access to the instance meta-data for the common users within servers.
+* In the Gateway endpoints approach (available only for Dynamodb and S3), the VPC endpoint was created outside your VPC and traffic was routed via route table. Thus, it was not possible to use it directly from VPN’s or Direct connects.
 * Disabling/Removing compromised access keys doesn't prevent user from accessing resources through temporary credentials generated through same user access keys. (For example through get-session-token api, until it expires). Best way to prevent access in this case would be add `All Deny` in line policy for the IAM User whose access key is compromised.
 * When you import key material into a CMK, the CMK is permanently associated with that key material. You can reimport the same key material, but you cannot import different key material into that CMK. Also, you cannot enable automatic key rotation for a CMK with imported key material. However, you can manually rotate a CMK with imported key material.
 * Interesting use case: https://www.1strategy.com/blog/2018/01/09/ec2-encrypted-ebs-and-iam-users/
