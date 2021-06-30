@@ -16,6 +16,22 @@
 }
 ```
 * Version Element: 2008-10-17 doesn't support variables like ${aws:username}. But it is default hence it is recommended to specify the version element with the value 2012-10-17 explicitly for full support of variables.
+* Condition Policy Example
+```
+{
+    "Version": "2012-10-17",
+    "Statement": {
+        "Effect": "Allow",
+        "Action": "*",
+        "Resource": "*",
+        "Condition": {
+            "IpAddress": {
+                "aws:SourceIp": "115.99.177.174/32"
+            }
+        }
+    }
+}
+```
 * Dedicated instances may share the hardware with other EC2 instances that belong to the same AWS accounts.
 * Dedicated Host is a physical server that allows us to use our existing per-socket, per-core or even per-VM based software licenses which includes Windows Server, SUSE, and various others.With dedicated hosts, we can use the same physical server over time, even if the instance is stopped and started.
 * If we create a new instance from AMI of older instance, the public key specified while AMI creation will be appended to the authorized_keys file. In short older public key added through older instance would remain there.
