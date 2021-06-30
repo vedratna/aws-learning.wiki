@@ -1,4 +1,4 @@
-* When we like to Deny access to everyone except specific user to the resource like s3, `NotPrinciPal` element can be used with explicit deny policy. In below s3 bucket policy, everyone except user Alice would be denied to access specified s3 bucket (BUCKETNAME).
+* When we like to Deny access to everyone except specific user to the resource like s3, `NotPrinciPal` element can be used with explicit deny policy. In below s3 bucket policy, everyone except user Alice would be denied to access specified s3 bucket (BUCKETNAME). Please note that it is always implicit Deny, hence here even Alice user is not allowed to access this s3 bucket until it has IAM policy associated with it's user that explicitly allowed him to access this s3 bucket. For everyone else, it is going to be denied all the time even if they have appropriate allow policy with their IAM user. (Explicit Deny > Explicit Allow)
 ```
 {
     "Version": "2012-10-17",
