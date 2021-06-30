@@ -1,3 +1,20 @@
+* When we like to Deny access to everyone except specific user to the resource like s3, `NotPrinciPal` element can be used with explicit deny policy. In below s3 bucket policy, everyone except user Alice would be denied to access specified s3 bucket (BUCKETNAME).
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [{
+        "Effect": "Deny",
+        "NotPrincipal": {"AWS": [
+            "arn:aws:iam::888913816489:user/Alice"
+        ]},
+        "Action": "s3:*",
+        "Resource": [
+            "arn:aws:s3:::BUCKETNAME",
+            "arn:aws:s3:::BUCKETNAME/*"
+        ]
+    }]
+}
+```
 * Version Element: 2008-10-17 doesn't support variables like ${aws:username}. But it is default hence it is recommended to specify the version element with the value 2012-10-17 explicitly for full support of variables.
 * Dedicated instances may share the hardware with other EC2 instances that belong to the same AWS accounts.
 * Dedicated Host is a physical server that allows us to use our existing per-socket, per-core or even per-VM based software licenses which includes Windows Server, SUSE, and various others.With dedicated hosts, we can use the same physical server over time, even if the instance is stopped and started.
