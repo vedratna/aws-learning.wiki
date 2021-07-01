@@ -1,3 +1,24 @@
+* Resource policy can be used to grant cross account access to s3 bucket, below is the example policy that grants full s3 access to account 453314488441 on s3 bucket demo-crossover which is created in some other account.
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "111",
+            "Effect": "Allow",
+            "Principal": {
+                "AWS": "arn:aws:iam::453314488441:root"
+            },
+            "Action": "s3:*",
+            "Resource": [
+                "arn:aws:s3:::demo-crossover",
+                "arn:aws:s3:::demo-crossover/*"
+            ]
+        }
+    ]
+}
+```
+* Every object in s3 has ACL associated with it that gives full control to object owner. This creates strange scenario when any object gets uploaded through cross account. In that case account in which object is uploaded wouldn't have access to it but the account through which it is uploaded has full access on it (As ACL gives full control to owner). To avoid this situation, during cross account upload make sure to pass `x-amz-acl` header with value `Bucket-owner-full-control`. This gives full control to bucket owner as well as object owner.
 * When we like to Deny access to everyone except specific user to the resource like s3, `NotPrinciPal` element can be used with explicit deny policy. In below s3 bucket policy, everyone except user Alice would be denied to access specified s3 bucket (BUCKETNAME). Please note that it is always implicit Deny, hence here even Alice user is not allowed to access this s3 bucket until it has IAM policy associated with it's user that explicitly allowed him to access this s3 bucket. For everyone else, it is going to be denied all the time even if they have appropriate allow policy with their IAM user. (Explicit Deny > Explicit Allow)
 ```
 {
