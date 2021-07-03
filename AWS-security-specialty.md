@@ -19,6 +19,7 @@
     ]
 }
 ```
+* Also note one more thing in above mentioned policy. Resource "arn:aws:s3:::demo-crossover" provides permission at bucket level only. It won't let you access any object inside that bucket (It won't allow to Copy, Update, Download of any object). Resource "arn:aws:s3:::demo-crossover/*" provides object level permission.
 * Every object in s3 has ACL associated with it that gives full control to object owner. This creates strange scenario when any object gets uploaded through cross account. In that case account in which object is uploaded wouldn't have access to it but the account through which it is uploaded has full access on it (As ACL gives full control to owner). To avoid this situation, during cross account upload make sure to pass `x-amz-acl` header with value `Bucket-owner-full-control`. This gives full control to bucket owner as well as object owner.
 * When we like to Deny access to everyone except specific user to the resource like s3, `NotPrinciPal` element can be used with explicit deny policy. In below s3 bucket policy, everyone except user Alice would be denied to access specified s3 bucket (BUCKETNAME). Please note that it is always implicit Deny, hence here even Alice user is not allowed to access this s3 bucket until it has IAM policy associated with it's user that explicitly allowed him to access this s3 bucket. For everyone else, it is going to be denied all the time even if they have appropriate allow policy with their IAM user. (Explicit Deny > Explicit Allow)
 ```
