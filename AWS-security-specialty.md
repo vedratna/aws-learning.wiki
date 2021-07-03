@@ -1,4 +1,4 @@
-* IAM Based, Resource Based, Organisation SCP, Permission Boundary
+* Policies can be IAM Based, Resource Based, Organisation SCP and Permission Boundary. Please note that SCP and User Permission Boundary doesn't permit anything but that decides the boundary of permission, beyond that user won't be authorised access even if IAM or Resource Based policy allows it. General rule is explicit DENY always takes precedence over explicit ALLOW.
 * Resource policy can be used to grant cross account access to s3 bucket, below is the example policy that grants full s3 access to account 453314488441 on s3 bucket demo-crossover which is created in some other account.
 ```
 {
