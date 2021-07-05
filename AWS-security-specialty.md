@@ -1,3 +1,15 @@
+* Every CMK must have a key policy. You can also use IAM policies to control access to a CMK, but only if the key policy allows it. If the key policy doesn't allow it, IAM policies that attempt to control access to a CMK are ineffective. To allow IAM policies to control access to a CMK, the key policy must include a policy statement that gives the AWS account full access to the CMK, like the following one. The following example shows the policy statement that gives an example AWS account full access to a CMK. This policy statement lets the account use IAM policies, along with key policies, to control access to the CMK.
+```
+{
+  "Sid": "Enable IAM policies",
+  "Effect": "Allow",
+  "Principal": {
+    "AWS": "arn:aws:iam::111122223333:root"
+   },
+  "Action": "kms:*",
+  "Resource": "*"
+}
+```
 * Policies can be IAM Based, Resource Based, Organisation SCP and Permission Boundary. Please note that SCP and User Permission Boundary doesn't permit anything but that decides the boundary of permission, beyond that user won't be authorised access even if IAM or Resource Based policy allows it. General rule is explicit DENY always takes precedence over explicit ALLOW.
 * Resource policy can be used to grant cross account access to s3 bucket, below is the example policy that grants full s3 access to account 453314488441 on s3 bucket demo-crossover which is created in some other account.
 ```
