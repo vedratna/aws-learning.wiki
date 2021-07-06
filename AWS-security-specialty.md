@@ -1,3 +1,8 @@
+* To be certain that all root user activity is authorized and expected, it is important to monitor root API calls to a given AWS account and to notify when this type of activity is detected.This is how it can be done:
+>- An Amazon CloudWatch Events rule detects any AWS account root user API events.
+>- It triggers an AWS Lambda function.
+>- The Lambda function then processes the root API event. It also publishes a message to an Amazon SNS topic, where the subject contains the AWS account ID or AWS account alias where the root API call was detected and the type of API activity.
+The SNS topic then sends notifications to its email subscribers about this event.
 * You can enable logging to get detailed information about traffic that is analyzed by your web ACL. Information that is contained in the logs includes the time that AWS WAF received the request from your AWS resource, detailed information about the request, and the action for the rule that each request matched.
 * In the logging configuration for your web ACL, you can customize what AWS WAF sends to the logs as follows:
 >- Log filtering – You can add filtering to specify which web requests are kept in the logs and which are dropped. You can filter on the rule action and on the web request labels that were applied during the request evaluation. 
