@@ -1,3 +1,4 @@
+* To connect to services such as EC2 using just Direct Connect you need to create a private virtual interface. However, if you want to encrypt the traffic flowing through Direct Connect, you will need to use the public virtual interface of DX to create a VPN connection that will allow access to AWS services such as S3, EC2, and other services.
 * To be certain that all root user activity is authorized and expected, it is important to monitor root API calls to a given AWS account and to notify when this type of activity is detected.This is how it can be done:
 >- An Amazon CloudWatch Events rule detects any AWS account root user API events.
 >- It triggers an AWS Lambda function.
