@@ -171,3 +171,17 @@ The SNS topic then sends notifications to its email subscribers about this event
 12. end                -  End time in unix seconds
 13. action            -  ACCEPT or REJECT
 14. log status      -  Logging status of flow log
+# How automatic key rotation works
+* AWS KMS retains all key material for a CMK, even if key rotation is disabled. Key material is deleted only when the CMK is deleted. When you use a CMK to encrypt, AWS KMS uses the current key material. When you use the CMK to decrypt, AWS KMS uses the key material that was used to encrypt.
+* Automatic key rotation is disabled by default on customer managed CMKs. When you enable (or re-enable) key rotation, AWS KMS automatically rotates the CMK 365 days after the enable date and every 365 days thereafter.
+* While a CMK is disabled, AWS KMS does not rotate it. However, the key rotation status does not change, and you cannot change it while the CMK is disabled. When the CMK is re-enabled, if the key material is more than 365 days old, AWS KMS rotates it immediately and every 365 days thereafter. If the key material is less than 365 days old, AWS KMS resumes the original key rotation schedule.
+* While a CMK is pending deletion, AWS KMS does not rotate it. The key rotation status is set to false and you cannot change it while deletion is pending. If deletion is canceled, the previous key rotation status is restored. If the key material is more than 365 days old, AWS KMS rotates it immediately and every 365 days thereafter. If the key material is less than 365 days old, AWS KMS resumes the original key rotation schedule.
+* You cannot manage key rotation for AWS managed CMKs. AWS KMS automatically rotates AWS managed CMKs every three years (1095 days).
+* You cannot manage key rotation for AWS owned CMKs. The key rotation strategy for an AWS owned CMK is determined by the AWS service that creates and manages the CMK. For details, see the Encryption at Rest topic in the user guide or developer guide for the service.
+* You can enable automatic key rotation on the customer managed CMKs that you use for server-side encryption in AWS services. The annual rotation is transparent and compatible with AWS services.
+* Multi-Region CMKs. You can enable and disable automatic key rotation for multi-Region keys. You set the property only on the primary key. When AWS KMS synchronizes the keys, it copies the property setting from the primary key to its replica keys. When the key material of the primary key is rotated, AWS KMS automatically copies that key material to all of its replica keys. For details, see Rotating multi-Region keys.
+* When AWS KMS automatically rotates the key material for an AWS managed CMK or customer managed CMK, it writes a CMK Rotation event to Amazon CloudWatch Events and a RotateKey event to your AWS CloudTrail log. You can use these records to verify that the CMK was rotated.
+* Automatic key rotation is not supported on the following types of CMKs, but you can rotate these CMKs manually.
+>- Asymmetric CMKs
+>- CMKs in custom key stores
+>- CMKs that have imported key material
