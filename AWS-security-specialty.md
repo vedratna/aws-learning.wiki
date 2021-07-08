@@ -1,3 +1,7 @@
+* Only Customer managed CMK can allow you to define frequency of key rotation such as annually.
+* Enabling server-side encryption encrypts the log files but not the digest files with SSE-KMS. Digest files are encrypted with Amazon S3-managed encryption keys (SSE-S3).
+* AWS services integrate with AWS Key Management Service, which in turn is integrated with AWS CloudHSM through the KMS custom key store feature. If you want to use the server-side encryption offered by many AWS services (such as EBS, S3, or Amazon RDS), you can do so by configuring a custom key store in AWS KMS.
+* If you have accidentally deleted the imported key material in CMK, then you can download the new wrapping key and import token and import the original key into the existing CMK.
 * To connect to services such as EC2 using just Direct Connect you need to create a private virtual interface. However, if you want to encrypt the traffic flowing through Direct Connect, you will need to use the public virtual interface of DX to create a VPN connection that will allow access to AWS services such as S3, EC2, and other services.
 * To be certain that all root user activity is authorized and expected, it is important to monitor root API calls to a given AWS account and to notify when this type of activity is detected.This is how it can be done:
 >- An Amazon CloudWatch Events rule detects any AWS account root user API events.
