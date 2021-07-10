@@ -1,3 +1,7 @@
+* The EC2Rescue for Windows Server command line interface (CLI) allows you to run an EC2Rescue for Windows Server plugin (referred as an "action") programmatically.The EC2Rescue for Windows Server tool has two execution modes:
+>- online—This allows you to take action on the instance that EC2Rescue for Windows Server is installed on, such as collect log files.
+>- offline:<device_id>—This allows you to take action on the offline root volume that is attached to a separate Amazon EC2 Windows instance, on which you have installed EC2Rescue for Windows Server.
+* Using EC2Rescue, You can collect all logs, an entire log group, or an individual log within a group.Useful to collect memory dumps of compromised instances be captured for further analysis
 * When you use imported key material, you remain responsible for the key material while allowing AWS KMS to use a copy of it. You might choose to do this for one or more of the following reasons: 
 >- To set an expiration time for the key material in AWS and to manually delete it, but to also make it available again in the future. In contrast, scheduling key deletion requires a waiting period of 7 to 30 days, after which you cannot recover the deleted CMK.
 >- This would be the only way to "delete" a key earlier than 7 days.
