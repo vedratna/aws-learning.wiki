@@ -25,3 +25,46 @@ To associate the imported certificate and certificate chain to your CloudFront d
 >- The certificate must be a 2048-bit RSA certificate or smaller. Though ACM supports 1024 bit through 4096-bit RSA certificates, services such as CloudFront that are integrated with ACM support a maximum of 2048-bit RSA certificates.
 >- For imported certificates, you must be sure that the certificate meets the prerequisites for importing a certificate.
 * If you're using a certificate imported to IAM, verify the CloudFront path. When you import your SSL certificate to IAM, you must provide the correct path so that CloudFront can use the certificate.
+* Confirm that you have the required permissions. To assign a certificate from ACM or IAM to the CloudFront distribution, the IAM user or role you use to assign the certificate must, at minimum, have the following permissions:
+```
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": "acm:ListCertificates",
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "cloudfront:ListDistributions",
+                "cloudfront:ListStreamingDistributions"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "cloudfront:List*",
+                "cloudfront:Get*",
+                "cloudfront:Update*"
+            ],
+            "Resource": "arn:aws:cloudfront::account-id:distribution/distribution-id"
+        },
+        {
+            "Effect": "Allow",
+            "Action": "iam:ListServerCertificates",
+            "Resource": "*"
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetServerCertificate",
+                "iam:UpdateServerCertificate"
+            ],
+            "Resource": "arn:aws:iam::account-id:server-certificate/certificate-name-with-path"
+        }
+    ]
+}
+```
