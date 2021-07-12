@@ -19,3 +19,9 @@ This error message indicates that the certificate doesn't meet one or more of th
 >- The certificate must not be password-protected.
 >- The certificate must be PEM encoded.
 To associate the imported certificate and certificate chain to your CloudFront distribution, you must be sure that they meet these requirements. Or, you can request a public certificate from ACM in the US East (N. Virginia) Region to meet the requirements. Then, you can associate the newly requested certificate with your distribution.
+* If you're using a certificate requested from or imported to ACM, confirm that your certificate meets the requirements
+>- To assign an ACM certificate to a CloudFront distribution, you must request or import the certificate in the US East (N. Virginia) Region. After you assign an ACM certificate to a CloudFront distribution, the certificate is distributed to all edge locations for the CloudFront distribution's price class.
+>- After you validate your ACM certificate using either DNS validation or email validation, be sure that the status of the certificate is Issued. The status must be Issued before you can assign the certificate to a CloudFront distribution.
+>- The certificate must be a 2048-bit RSA certificate or smaller. Though ACM supports 1024 bit through 4096-bit RSA certificates, services such as CloudFront that are integrated with ACM support a maximum of 2048-bit RSA certificates.
+>- For imported certificates, you must be sure that the certificate meets the prerequisites for importing a certificate.
+* If you're using a certificate imported to IAM, verify the CloudFront path. When you import your SSL certificate to IAM, you must provide the correct path so that CloudFront can use the certificate.
