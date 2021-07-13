@@ -1,3 +1,4 @@
+* AWS Config resources required for CIS controls: To run security checks for the enabled controls on your environment's resources, Security Hub either runs through the exact audit steps prescribed for the checks in Securing Amazon Web Services or uses specific AWS Config managed rules. Inspector is for CIS OS Benchmarking(with inspector agent on ec2), AWS config is for CIS Foundations Benchmarks.
 * You can control access so that instances can run only parameters that you specify. If you choose the SecureString parameter type when you create your parameter, Systems Manager uses AWS KMS to encrypt the parameter value. AWS KMS encrypts the value by using either an AWS managed key or a customer managed key. The following example policy allows instances to get a parameter value only for parameters that begin with prod-. If the parameter is a SecureString parameter, then the instance decrypts the string using AWS KMS.
 ```
 {
