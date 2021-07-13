@@ -226,6 +226,22 @@ The SNS topic then sends notifications to its email subscribers about this event
 * Some Detail Descriptions can be read [here](https://github.com/vedratna/aws-learning/wiki/Security-in-AWS)
 
 # AWS System Manager
+Systems Manager allows you to remotely execute commands on managed hosts without using a bastion host (you might know this feature as EC2 Run Command). A host-based agent polls Systems Manager to determine whether a command awaits execution.
+Here are some of the benefits:
+>- This approach uses an AWS managed service, meaning that the Systems Manager components are reliable and highly available.
+>- Systems Manager requires an IAM policy that allows users or roles to execute commands remotely.
+>- Systems Manager agents require an IAM role and policy that allow them to invoke the Systems Manager service.
+>- Systems Manager immutably logs every executed command, which provides an auditable history of commands, including:
+>>- The executed command
+>>- The principal who executed it
+>>- The time when the command was executed
+>>- An abbreviated output of the command
+>- When AWS CloudTrail is enabled to record and log events in the region where you’re running Systems Manager, every event is recorded by CloudTrail and logged in Amazon CloudWatch Logs.
+>- Using CloudTrail and CloudWatch rules gives you the ability to use Systems Manager events as triggers for automated responses, such as Amazon SNS notifications or AWS Lambda function invocations.
+>- Systems Manager can optionally store command history and the entire output of each command in Amazon S3.
+>- Systems Manager can optionally post a message to an SNS topic, notifying subscribed individuals when commands execute and when they complete.
+>- Systems Manager is agent-based, which means it is not restricted to Amazon EC2 instances. It can also be used on non-AWS hosts that reside on your premises, in your data center, in another cloud service provider, or elsewhere.
+>- You don’t have to manage SSH keys.
 # AWS CloudWatch Logs
 * EC2 IAM Role policy to enable CloudWatch log agent to push logs to CloudWatch Logs. This enables CloudWatch Agent to create CloudWatch LogGroup -> LogStream and push Log events.
 ```
