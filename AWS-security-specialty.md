@@ -314,3 +314,13 @@ Here are some of the benefits:
 >- Asymmetric CMKs
 >- CMKs in custom key stores
 >- CMKs that have imported key material
+# Revoking session permissions
+To successfully revoke session permissions from a role, you must have the PutRolePolicy permission for the role. This allows you to attach the AWSRevokeOlderSessions inline policy to the role.
+* You can revoke the session permissions from a role.To immediately deny all permissions to any current user of role credentials
+>- Sign in to the AWS Management Console and open the IAM console at https://console.aws.amazon.com/iam/.
+>- In the navigation pane of the IAM Dashboard, choose Roles, and then choose the name (not the check box) of the role whose permissions you want to revoke.
+>- On the Summary page for the selected role, choose the Revoke sessions tab.
+>- On the Revoke sessions tab, choose Revoke active sessions.
+>- AWS asks you to confirm the action. Choose Revoke active sessions on the dialog box.
+>- IAM immediately attaches a policy named AWSRevokeOlderSessions to the role. The policy denies all access to users who assumed the role before the moment you chose Revoke active sessions. Any user who assumes the role after you chose Revoke active sessions is not affected.
+* When you apply a new policy to a user or a resource, it may take a few minutes for policy updates to take effect.
