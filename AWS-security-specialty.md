@@ -1,3 +1,7 @@
+* Why would I need to use a custom key store? A: Since you control your AWS CloudHSM cluster, you have the option to manage the lifecycle of your CMKs independently of AWS KMS. There are four reasons why you might find a custom key store useful. 
+>- you might have keys that are explicitly required to be protected in a single tenant HSM or in an HSM over which you have direct control. 
+>- you might have keys that are required to be stored in an HSM that has been validated to FIPS 140-2 level 3 overall (the HSMs used in the standard AWS KMS key store are either validated or in the process of being validated to level 2 with level 3 in multiple categories). >- you might need the ability to immediately remove key material from AWS KMS and to prove you have done so by independent means. 
+>- you might have a requirement to be able to audit all use of your keys independently of AWS KMS or AWS CloudTrail.
 * I want my S3 bucket to store only objects encrypted by my KMS key. How can I do that? Ans: Use below bucket policy to restrict put object with specified encryption using specified key.
 ```
 {
