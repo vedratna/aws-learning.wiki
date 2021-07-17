@@ -400,7 +400,145 @@ VPC Traffic Mirroring can use with your existing Virtual Private Clouds (VPCs) t
 * If you create a CMK in the CloudTrail console, CloudTrail adds the required CMK policy sections for you. 
 * if you create a key in the IAM console or AWS CLI then
 >- After creation of CMK, add policy sections to the key that enable CloudTrail to encrypt and users to decrypt log files.
+>- Enable CloudTrail to describe CMK properties.
 >- Update your trail to use the CMK whose policy you modified for CloudTrail. Be sure to give decrypt permission to all users in previous step else without decrypt permission user won't be able to read log files
+### Granting encrypt permissions Example: Allow CloudTrail to encrypt logs on behalf of specific accounts
+* The following example policy statement illustrates how another account can use your CMK to encrypt CloudTrail logs.
+* Scenario
+>- Your CMK is in account 111111111111.
+>- Both you and account 222222222222 will encrypt logs.
+>- In the policy, you add one or more accounts that will encrypt with your key to the CloudTrail EncryptionContext. This restricts CloudTrail to using your key to encrypt logs only for those accounts that you specify. Giving the root of account 222222222222 permission to encrypt logs delegates the administrator of that account to allocate encrypt permissions as required to other users in account 222222222222 by changing their IAM user policies.
+>- CMK policy statement:
+```
+{
+  "Sid": "Enable CloudTrail Encrypt Permissions",
+  "Effect": "Allow",
+  "Principal": {
+    "Service": "cloudtrail.amazonaws.com"
+  },
+  "Action": "kms:GenerateDataKey*",
+  "Resource": "*",
+  "Condition": {
+    "StringLike": {
+      "kms:EncryptionContext:aws:cloudtrail:arn": [
+        "arn:aws:cloudtrail:*:111111111111:trail/*",
+        "arn:aws:cloudtrail:*:222222222222:trail/*"
+      ]
+    }
+  }
+}
+```
+### Granting decrypt permissions
+Before you add your CMK to your CloudTrail configuration, it is important to give decrypt permissions to all users who require them. Users who have encrypt permissions but no decrypt permissions will not be able to read encrypted logs. If you are using an existing S3 bucket with an S3 Bucket Key, kms:Decrypt permissions are required to create or update a trail with SSE-KMS encryption enabled.
+* Example Scenario 1
+>- Your CMK, S3 bucket, and IAM user Bob are in account 111111111111.
+>- You give IAM user Bob permission to decrypt CloudTrail logs in the S3 bucket.
+In the key policy, you enable CloudTrail log decrypt permissions for IAM user Bob.
+CMK policy statement:
+```
+{
+  "Sid": "Enable CloudTrail log decrypt permissions",
+  "Effect": "Allow",
+  "Principal": {
+    "AWS": "arn:aws:iam::111111111111:user/Bob"
+  },
+  "Action": "kms:Decrypt",
+  "Resource": "*",
+  "Condition": {
+    "Null": {
+      "kms:EncryptionContext:aws:cloudtrail:arn": "false"
+    }
+  }
+}
+```
+* Example Scenario 2
+>- Your CMK is in account 111111111111.
+>- The IAM user Alice and S3 bucket are in account 222222222222. <br>
+In this case, you give CloudTrail permission to decrypt logs under account 222222222222, and you give Alice's IAM user policy permission to use your key KeyA, which is in account 111111111111. <br>
+CMK policy statement:
+```
+{
+  "Sid": "Enable encrypted CloudTrail log read access",
+  "Effect": "Allow",
+  "Principal": {
+    "AWS": [
+      "arn:aws:iam::222222222222:root"
+    ]
+  },
+  "Action": "kms:Decrypt",
+  "Resource": "*",
+  "Condition": {
+    "Null": {
+      "kms:EncryptionContext:aws:cloudtrail:arn": "false"
+    }
+  }
+}
+```
+Alice's IAM user policy statement:
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "arn:aws:kms:us-west-2:111111111111:key/keyA"
+    }
+  ]
+}
+```
+* Example Scenario 3
+>- Your CMK and S3 bucket are in account 111111111111.
+>- The user who will read logs from your bucket is in account 222222222222. <br>
+To enable this scenario, you enable decrypt permissions for the IAM role CloudTrailReadRole in your account, and then give the other account permission to assume that role.<br>
+CMK policy statement:
+```
+{
+  "Sid": "Enable encrypted CloudTrail log read access",
+  "Effect": "Allow",
+  "Principal": {
+    "AWS": [
+      "arn:aws:iam::11111111111:role/CloudTrailReadRole"
+    ]
+  },
+  "Action": "kms:Decrypt",
+  "Resource": "*",
+  "Condition": {
+    "Null": {
+      "kms:EncryptionContext:aws:cloudtrail:arn": "false"
+    }
+  }
+}
+```
+CloudTrailReadRole trust entity policy statement:
+```
+{
+ "Version": "2012-10-17",
+ "Statement": [
+   {
+     "Sid": "",
+     "Effect": "Allow",
+     "Principal": {
+       "AWS": "arn:aws:iam::222222222222:root"
+     },
+     "Action": "sts:AssumeRole"
+    }
+  ]
+ }
+```
+### Enable CloudTrail to describe CMK properties
+CloudTrail requires the ability to describe the properties of the CMK. To enable this functionality, add the following required statement as is to your CMK policy. This statement does not grant CloudTrail any permissions beyond the other permissions that you specify.
+```
+{
+  "Sid": "Allow CloudTrail access",
+  "Effect": "Allow",
+  "Principal": {
+    "Service": "cloudtrail.amazonaws.com"
+  },
+  "Action": "kms:DescribeKey",
+  "Resource": "*"
+}
+```
 ## Setting Bucket Policy for Multiple Accounts
 * For a bucket to receive log files from multiple accounts, its bucket policy must grant CloudTrail permission to write log files from all the accounts you specify. This means that you must modify the bucket policy on your destination bucket to grant CloudTrail permission to write log files from each specified account.
 Example Policy: 
