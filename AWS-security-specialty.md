@@ -383,3 +383,21 @@ VPC Traffic Mirroring can use with your existing Virtual Private Clouds (VPCs) t
 >- Mirror Filter – A specification of the inbound or outbound (with respect to the source) traffic that is to be captured (accepted) or skipped (rejected). The filter can specify a protocol, ranges for the source and destination ports, and CIDR blocks for the source and destination. Rules are numbered, and processed in order within the scope of a particular Mirror Session.
 >- Traffic Mirror Session – A connection between a mirror source and target that makes use of a filter. Sessions are numbered, evaluated in order, and the first match (accept or reject) is used to determine the fate of the packet. A given packet is sent to at most one target.
 * You can set this up using the VPC Console, EC2 CLI, or the EC2 API, with CloudFormation support in the works. 
+# Cloud Trail Logs to S3
+## Encrypting CloudTrail Log Files with AWS KMS–Managed Keys (SSE-KMS)
+* By default, the log files delivered by CloudTrail to your bucket are encrypted by Amazon server-side encryption with Amazon S3-managed encryption keys (SSE-S3). To provide a security layer that is directly manageable, you can instead use server-side encryption with AWS KMS–managed keys (SSE-KMS) for your CloudTrail log files.
+* Enabling server-side encryption encrypts the log files but not the digest files with SSE-KMS. Digest files are encrypted with Amazon S3-managed encryption keys (SSE-S3).
+* If you are using an existing S3 bucket with an S3 Bucket Key, CloudTrail must be allowed permission in the key policy to use the AWS KMS actions GenerateDataKey and DescribeKey. If cloudtrail.amazonaws.com is not granted those permissions in the key policy, you cannot create or update a trail.
+* The CMK that you choose must be created in the same AWS Region as the Amazon S3 bucket that receives your log files. For example, if the log files will be stored in a bucket in the US East (Ohio) Region, you must create or choose a CMK that was created in that Region.
+* This approach has the following advantages:
+>- You can create and manage the CMK encryption keys yourself.
+>- You can use a single CMK to encrypt and decrypt log files for multiple accounts across all regions.
+>- You have control over who can use your key for encrypting and decrypting CloudTrail log files. You can assign permissions for the key to the users in your organization according to your requirements.
+>- You have enhanced security. With this feature, to read log files, the following permissions are required:
+>>- A user must have S3 read permissions for the bucket that contains the log files.
+>>- A user must also have a policy or role applied that allows decrypt permissions by the CMK policy.
+* Because S3 automatically decrypts the log files for requests from users authorized to use the CMK, SSE-KMS encryption for CloudTrail log files is backward-compatible with applications that read CloudTrail log data.
+* If you create a CMK in the CloudTrail console, CloudTrail adds the required CMK policy sections for you. 
+* if you create a key in the IAM console or AWS CLI then
+>- After creation of CMK, add policy sections to the key that enable CloudTrail to encrypt and users to decrypt log files.
+>- Update your trail to use the CMK whose policy you modified for CloudTrail. Be sure to give decrypt permission to all users in previous step else without decrypt permission user won't be able to read log files
