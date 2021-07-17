@@ -401,3 +401,39 @@ VPC Traffic Mirroring can use with your existing Virtual Private Clouds (VPCs) t
 * if you create a key in the IAM console or AWS CLI then
 >- After creation of CMK, add policy sections to the key that enable CloudTrail to encrypt and users to decrypt log files.
 >- Update your trail to use the CMK whose policy you modified for CloudTrail. Be sure to give decrypt permission to all users in previous step else without decrypt permission user won't be able to read log files
+## Setting Bucket Policy for Multiple Accounts
+* For a bucket to receive log files from multiple accounts, its bucket policy must grant CloudTrail permission to write log files from all the accounts you specify. This means that you must modify the bucket policy on your destination bucket to grant CloudTrail permission to write log files from each specified account.
+Example Policy: 
+```
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AWSCloudTrailAclCheck20131101",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "cloudtrail.amazonaws.com"
+      },
+      "Action": "s3:GetBucketAcl",
+      "Resource": "arn:aws:s3:::myBucketName"
+    },
+    {
+      "Sid": "AWSCloudTrailWrite20131101",
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "cloudtrail.amazonaws.com"
+      },
+      "Action": "s3:PutObject",
+      "Resource": [
+        "arn:aws:s3:::myBucketName/[optional] myLogFilePrefix/AWSLogs/111111111111/*",
+        "arn:aws:s3:::myBucketName/[optional] myLogFilePrefix/AWSLogs/222222222222/*"
+      ],
+      "Condition": { 
+        "StringEquals": { 
+          "s3:x-amz-acl": "bucket-owner-full-control" 
+        }
+      }
+    }
+  ]
+}
+```
