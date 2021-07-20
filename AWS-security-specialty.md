@@ -1,3 +1,22 @@
+* AWS customers are welcome to carry out security assessments or penetration tests against their AWS infrastructure without prior approval for 8 services, listed in the next section under “Permitted Services.”
+```
+Permitted Services:
+Amazon EC2 instances, NAT Gateways, and Elastic Load Balancers
+Amazon RDS
+Amazon CloudFront
+Amazon Aurora
+Amazon API Gateways
+AWS Lambda and Lambda Edge functions
+Amazon Lightsail resources
+Amazon Elastic Beanstalk environments
+
+Prohibited Activities:
+DNS zone walking via Amazon Route 53 Hosted Zones
+Denial of Service (DoS), Distributed Denial of Service (DDoS), Simulated DoS, Simulated DDoS (These are subject to the DDoS Simulation Testing policy)
+Port flooding
+Protocol flooding
+Request flooding (login request flooding, API request flooding)
+```
 * Penetration testing on Dynamodb is not allowed
 * CMKs can be broken down into two general types: AWS-managed and customer-managed. An AWS-managed CMK is created when you choose to enable server-side encryption of an AWS resource under the AWS-managed CMK for that service for the first time (e.g., SSE-KMS). The AWS-managed CMK is unique to your AWS account and the Region in which it’s used. An AWS-managed CMK can only be used to protect resources within the specific AWS service for which it’s created. It does not provide the level of granular control that a customer-managed CMK provides. For more control, a best practice is to use a customer-managed CMK in all supported AWS services and in your applications. A customer-managed CMK is created at your request and should be configured based upon your explicit use case.
 * For Redshift cluster, you can create local db user with required access (read only or read/write etc..) and then IAM policy can be configured to application with the ARN of local db user. Now when application makes a `GetClusterCredentials` call to Redshift for connection, it will return the temporary credential with same access that db user has.
