@@ -44,3 +44,6 @@ Kinesis Agent is a stand-alone Java software application that offers an easy way
 By default, records are parsed from each file based on the newline ('\n') character. However, the agent can also be configured to parse multi-line records (see Agent Configuration Settings).
 
 You can install the agent on Linux-based server environments such as web servers, log servers, and database servers. After installing the agent, configure it by specifying the files to monitor and the stream for the data. After the agent is configured, it durably collects data from the files and reliably sends it to the stream.
+
+# Kinesis Consumers
+Kinesis records can be consumed by using SDK (GetRecords API), KCL (Kinesis Consumer Library), Kinesis Firehose, Kinesis Data Analytics and AWS Lambda. Records are polled by consumers at certain interval. (Except Kinesis Enhanced Consumer that works on Push mechanism)
