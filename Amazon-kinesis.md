@@ -34,4 +34,6 @@ Collection refers to batching multiple Kinesis Data Streams records and sending 
 
 This increases throughput compared to using no collection because it reduces the overhead of making many separate HTTP requests. In fact, PutRecords itself was specifically designed for this purpose.
 
-Collection differs from aggregation in that it is working with groups of Kinesis Data Streams records. The Kinesis Data Streams records being collected can still contain multiple records from the user. 
+Collection differs from aggregation in that it is working with groups of Kinesis Data Streams records. The Kinesis Data Streams records being collected can still contain multiple records from the user. <br>
+
+In KPL Batching, **RecordMaxBufferTime** is used to decide interval between two producer api calls.
