@@ -5,3 +5,5 @@
 * Amazon Kinesis Data Streams has the following anti-patterns:
     - Small scale consistent throughput – Even though Kinesis Data Streams works for streaming data at 200 KB per second or less, it is designed and optimized for larger data throughputs.
     - Long-term data storage and analytics – Kinesis Data Streams is not suited for long-term data storage. By default, data is retained for 24 hours, and you can extend the retention period by up to 365 days.
+* Data is automatically replicated synchronously to 3 AZ
+* Classic Consumer has a default limit of 2 MB/sec per shard or 5 API calls per second per shard across all consumers But in case of **Consumer Enhanced Fan-out**; each enhanced consumer has limit of 2 MB/sec read on each shard and it's push model hence no need of api calls.
