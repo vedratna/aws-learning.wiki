@@ -7,3 +7,31 @@
     - Long-term data storage and analytics – Kinesis Data Streams is not suited for long-term data storage. By default, data is retained for 24 hours, and you can extend the retention period by up to 365 days.
 * Data is automatically replicated synchronously to 3 AZ
 * Classic Consumer has a default limit of 2 MB/sec per shard or 5 API calls per second per shard across all consumers But in case of **Consumer Enhanced Fan-out**; each enhanced consumer has limit of 2 MB/sec read on each shard and it's push model hence no need of api calls.
+
+# Kinesis Producers
+There are 3 ways to produce data to kinesis. Kinesis SDK, Kinesis Producer Library (KPL), Kinesis agent.<br>
+## Kinesis SDK 
+It uses API, PutRecord to produce single record and PutRecords to produce multiple records in single api call. Kinesis throws `ProvisionThroughputExceeded` error in case of api or data limit exceeds. In this case error handling and retry mechanism need to be implemented by SDK user. Also for PutRecords api, it's sdk user's responsibility to implement batching mechanism to collect more records to send it across in single api call.<br>
+There are few managed services that uses PutRecord(s) api internally when integrated with kinesis. Cloudwatch Logs, AWS IoT and Kinesis Data analytics.<br>
+## Kinesis Producer Library (KPL) 
+It has synchronous and asynchronous api calls with inbuilt retry mechanism. It uses batching (collection and aggregation) to send more data to multiple shard in single API call.
+The KPL supports two types of batching:
+Aggregation – Storing multiple records within a single Kinesis Data Streams record.
+Collection – Using the API operation PutRecords to send multiple Kinesis Data Streams records to one or more shards in your Kinesis data stream.
+The two types of KPL batching are designed to coexist and can be turned on or off independently of one another. By default, both are turned on.
+
+**Aggregation**
+
+Aggregation refers to the storage of multiple records in a Kinesis Data Streams record. Aggregation allows customers to increase the number of records sent per API call, which effectively increases producer throughput.
+
+Kinesis Data Streams shards support up to 1,000 Kinesis Data Streams records per second, or 1 MB throughput. The Kinesis Data Streams records per second limit binds customers with records smaller than 1 KB. Record aggregation allows customers to combine multiple records into a single Kinesis Data Streams record. This allows customers to improve their per shard throughput.
+
+Consider the case of one shard in region us-east-1 that is currently running at a constant rate of 1,000 records per second, with records that are 512 bytes each. With KPL aggregation, you can pack 1,000 records into only 10 Kinesis Data Streams records, reducing the RPS to 10 (at 50 KB each).
+
+**Collection**
+
+Collection refers to batching multiple Kinesis Data Streams records and sending them in a single HTTP request with a call to the API operation PutRecords, instead of sending each Kinesis Data Streams record in its own HTTP request.
+
+This increases throughput compared to using no collection because it reduces the overhead of making many separate HTTP requests. In fact, PutRecords itself was specifically designed for this purpose.
+
+Collection differs from aggregation in that it is working with groups of Kinesis Data Streams records. The Kinesis Data Streams records being collected can still contain multiple records from the user. 
