@@ -50,3 +50,15 @@ Kinesis records can be consumed by using SDK (GetRecords API), KCL (Kinesis Cons
 * Consumer SDK uses GetRecords API to consume data that can return up to 10MB or 10000 records per API call. It has a limit of 5 APIs per shard per second. Also each shard has a consumer limit of 2 MB/sec or 5 API per second.
 * KCL (Kinesis Client library) and Lambda Consumer can internally de-aggregate records published with aggregation through KPL.
 * KCL 2.0 and Lambda after Nov 2018 does support **Fanout Enhanced Consumer**. In case of standard consumer, data needs to be pulled and it has overall limit of 2MB/sec data limit. It means if 5 consumers are subscribed to same shard; each consumer can not pull more than 400KB data every second. But in case of Fanout Enhanced Consumer, data is pushed by shard at the rate of 2MB/sec to each consumer. So all consumers subscribed to same shard get data at the rate of 2MB/sec. Fanout Enhanced Consumer costs higher than standard, hence use it only if you need low latency ~70 ms. It also has a default soft limit of 5 consumer per shard.
+
+# Kinesis Data Firehose
+Kinesis Data Firehose is used to dump lot of data at specific storage near real time with minimum latency of 1 minute.
+* KPL, Kinesis Agent, Kinesis Data stream, Cloudwatch log events and AWS IoT can produce data to KDF.
+* KDF can dump data to s3, redshift, splunk or at AWS elastic search.
+* KDF can do data transformation from json to parquet or OCR while loading it to s3
+* Other data transformation like from csv to json can be possible through lambda before loading data to destination.
+* KDF uses configured Buffer size (in few MBs) and Buffer time (minimum is 1 minute) to flush out data buffer to destination.
+* It supports compression GZIP, ZIP and SNAPPY when target is s3. It supports GZIP for redshift.
+* You pay only for the size of data loads in KDF.
+* Separate S3 bucket can be configured to store all data records pass through KDF or any delivery failure or transformation failure. In short you can have separate S3 bucket to store data that didn't get loaded due to any short of failure or to store all the data that processed through KDF as a backup.
+
