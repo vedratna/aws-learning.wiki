@@ -47,3 +47,5 @@ You can install the agent on Linux-based server environments such as web servers
 
 # Kinesis Consumers
 Kinesis records can be consumed by using SDK (GetRecords API), KCL (Kinesis Consumer Library), Kinesis Firehose, Kinesis Data Analytics and AWS Lambda. Records are polled by consumers at certain interval. (Except Kinesis Enhanced Consumer that works on Push mechanism)
+* Consumer SDK uses GetRecords API to consume data that can return up to 10MB or 10000 records per API call. It has a limit of 5 API per second. Also each shard has a consumer limit of 2 MB/sec or 5 API per second.
+* KCL (Kinesis Client library) and Lambda Consumer can internally de-aggregate records published with aggregation through KPL.
