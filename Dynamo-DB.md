@@ -2,6 +2,10 @@
 * Minimum write capacity unit: 1KB
 * Maximum Item size: 400KB
 * 10 GB per partition. If table size or Read capacity or Writ capacity (for example 10000 Unit) exceeds 10 GB, it creates another partition.
+* one write = minimum one WCU even if it is less than 4 KB
+* one strongly consistent read = one RCU
+* two eventually read = one RCU
+* Recommendation is to have 1000 WCU and 3000 RCU per partition. Distribute read and write in such a way that it is equally distributed among all partition and any partition should not cross recommended WCU and RCU.
 * Table can be scanned or query. Scanned is inefficient
 * Query can be done on Partition Key alone or combination of Partition Key and Sort key.
 * Query can be done on Local Index and Global index as well
