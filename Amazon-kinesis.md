@@ -62,3 +62,5 @@ Kinesis Data Firehose is used to dump lot of data at specific storage near real 
 * You pay only for the size of data loads in KDF.
 * Separate S3 bucket can be configured to store all data records pass through KDF or any delivery failure or transformation failure. In short you can have separate S3 bucket to store data that didn't get loaded due to any short of failure or to store all the data that processed through KDF as a backup.
 
+# Kinesis vs SQS
+https://medium.com/nerd-for-tech/system-design-choosing-between-aws-kinesis-and-aws-sqs-2586c814be8d
