@@ -156,12 +156,13 @@ A payment processing API requires a canary deployment strategy for Amazon Bedroc
 
 ### Correct Answer: **A**
 
-* **Automated Progressive Delivery:** **AWS Step Functions** natively orchestrates canary deployment state machines (shift traffic -> `Wait` -> evaluate CloudWatch metrics via Lambda -> promote or automatically roll back).
-* **Native Bedrock Hosting:** Provisioned Throughput keeps inference managed inside Amazon Bedrock with predictable capacity.
+* **End-to-End Native Orchestration:** **AWS Step Functions** (triggered by **Amazon EventBridge**) explicitly covers every operational requirement using managed AWS services: staged rollout, bake periods (`Wait` state), automated health evaluation (Lambda checking **Amazon CloudWatch** metrics), progressive traffic promotion, and zero-touch rollback.
+* **How Traffic Splitting Works with Provisioned Throughput:** While Amazon Bedrock Provisioned Throughput allocates dedicated inference capacity to separate model ARNs rather than natively splitting percentages on a single endpoint, Step Functions updates a lightweight routing configuration (such as an AWS AppConfig profile, Parameter Store value, or Lambda weighted alias) that directs requests between the old and new model ARNs.
 * **Why others fail:**
-  * **B:** API Gateway HTTP APIs do not support native weighted canary routing out of the box (unlike REST API canary stages), and "external logic" lacks built-in state management.
-  * **C:** SageMaker AI endpoint variants host SageMaker models, not Amazon Bedrock foundation models.
-  * **D:** OpenSearch Service is a log analytics engine, and Bedrock does not expose mutable endpoints for SSM Automation to shift traffic weights.
+  * **B:** API Gateway **HTTP APIs** do not support native percentage-based weighted canary routing out of the box (native canary stages exist only on **REST APIs**), and offloading core state management, bake timers, and rollback automation to vague *"external logic"* is an anti-pattern when native Step Functions orchestration is available.
+  * **C:** SageMaker AI endpoint variants and SageMaker Model Monitor operate on models hosted in SageMaker containers, not serverless Amazon Bedrock foundation models.
+  * **D:** OpenSearch Service is a log analytics engine (adding unnecessary latency compared to CloudWatch metrics), and Bedrock does not expose mutable endpoints for SSM Automation to update traffic weights directly.
+
 
 ---
 
